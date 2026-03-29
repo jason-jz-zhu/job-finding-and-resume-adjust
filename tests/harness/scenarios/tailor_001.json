@@ -1,0 +1,28 @@
+{
+  "scenario_id": "tailor_001",
+  "area": "resume_tailoring",
+  "description": "Conservative resume tailoring for CloudScale Inc. Should show JD analysis, Option A/B, and save resume metadata.",
+  "preconditions": {
+    "files_to_seed": {
+      "data/config/candidate.yaml": "tests/fixtures/sample_candidate.yaml",
+      "data/jobs.json": "tests/fixtures/sample_jobs.json",
+      "data/resumes.json": "[]"
+    }
+  },
+  "user_messages": [
+    "/tailor-resume job_gh001abc",
+    "keep it conservative, this is a traditional company",
+    "Option A"
+  ],
+  "definition_of_done": [
+    {"check": "file_exists", "path": "data/resumes.json"},
+    {"check": "json_valid", "path": "data/resumes.json"},
+    {"check": "json_min_items", "path": "data/resumes.json", "count": 1},
+    {"check": "agent_paused_for_input", "count": 2},
+    {"check": "output_contains", "text": "Option A"},
+    {"check": "output_contains", "text": "Option B"},
+    {"check": "output_contains", "text": "score"}
+  ],
+  "max_rounds": 2,
+  "timeout_seconds": 180
+}

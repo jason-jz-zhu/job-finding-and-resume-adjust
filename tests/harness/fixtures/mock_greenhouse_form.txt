@@ -1,0 +1,28 @@
+Page snapshot:
+- heading "Apply for Senior Engineering Manager at CloudScale Inc"
+- form
+  - group "Personal Information"
+    - textbox "First Name" [ref=f1]
+    - textbox "Last Name" [ref=f2]
+    - textbox "Email" [ref=f3]
+    - textbox "Phone" [ref=f4]
+  - group "Location"
+    - textbox "Current Location" [ref=f5]
+  - group "Links"
+    - textbox "LinkedIn Profile URL" [ref=f6]
+    - textbox "Website / GitHub URL" [ref=f7]
+  - group "Resume"
+    - button "Upload Resume" [ref=f8]
+    - text "Accepted: PDF, DOCX"
+  - group "Cover Letter"
+    - textarea "Cover Letter (optional)" [ref=f9]
+  - group "Additional Questions"
+    - textbox "How many years of engineering management experience do you have?" [ref=f10]
+    - select "Are you authorized to work in the United States?" [ref=f11]
+      - option "Yes"
+      - option "No"
+    - select "Will you now or in the future require visa sponsorship?" [ref=f12]
+      - option "Yes"
+      - option "No"
+    - textbox "What are your salary expectations?" [ref=f13]
+  - button "Submit Application" [ref=f14]

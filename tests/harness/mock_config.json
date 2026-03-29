@@ -1,0 +1,14 @@
+{
+  "scrape_jobs": {
+    "response_file": "mock_scrape_results.json"
+  },
+  "submit_greenhouse": {
+    "response": {"success": true, "platform": "greenhouse", "status_code": 200}
+  },
+  "submit_lever": {
+    "response": {"success": true, "platform": "lever", "status_code": 200}
+  },
+  "browser_snapshot": {
+    "response_file": "mock_greenhouse_form.txt"
+  }
+}

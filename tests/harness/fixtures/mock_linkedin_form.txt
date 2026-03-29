@@ -1,0 +1,12 @@
+Page snapshot:
+- dialog "Easy Apply to MegaCorp Tech"
+  - heading "Senior Engineering Manager, Infrastructure"
+  - text "Step 1 of 3"
+  - group "Contact info"
+    - textbox "Email address" [ref=l1] value="alex.chen@email.com"
+    - textbox "Phone country code" [ref=l2] value="United States (+1)"
+    - textbox "Mobile phone number" [ref=l3]
+  - group "Resume"
+    - button "Upload resume" [ref=l4]
+    - text "Be sure to include an updated resume"
+  - button "Next" [ref=l5]

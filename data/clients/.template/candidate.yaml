@@ -1,0 +1,45 @@
+# Client Profile Template
+# Copy this folder to data/clients/{client-name}/ and fill in the details
+
+candidate:
+  name: ""
+  email: ""
+  phone: ""
+  location: ""
+  linkedin_url: ""
+  github_url: ""
+  website: ""
+
+resume:
+  file: ""  # e.g., "data/clients/john-smith/resumes/base.docx"
+  tailoring_strategy: "moderate"  # conservative | moderate | aggressive
+
+search:
+  titles: []
+  locations: []
+  remote_only: false
+  job_type: "fulltime"
+  sites:
+    - linkedin
+    - indeed
+    - glassdoor
+  hours_old: 72
+  results_per_query: 30
+  excluded_companies: []
+
+application:
+  work_authorization: ""
+  visa_sponsorship_needed: false
+  salary_expectation: 0
+  willing_to_relocate: false
+  years_of_experience: 0
+  education_level: ""
+
+# Operator notes (filled during onboarding)
+operator_notes:
+  career_context: ""      # e.g., "Senior EM looking for Director roles, recently laid off"
+  strengths_to_emphasize: []
+  weaknesses_to_manage: []
+  positioning_strategy: ""  # e.g., "Lead with org-building, de-emphasize IC work"
+  plan: ""                # e.g., "Premium $1,200/mo"
+  started_at: ""

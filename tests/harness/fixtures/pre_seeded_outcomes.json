@@ -1,0 +1,7 @@
+[
+  {"app_id": "app_out001", "company": "CloudScale Inc", "title": "Senior Engineering Manager", "applied_at": "2026-03-18T10:00:00Z", "resume_strategy": "aggressive", "ats_score": 88, "outcome": "interview", "outcome_date": "2026-03-23T10:00:00Z", "days_to_response": 5, "notes": "Phone screen with hiring manager"},
+  {"app_id": "app_out002", "company": "FinTech Pro", "title": "Director of Engineering", "applied_at": "2026-03-19T10:00:00Z", "resume_strategy": "conservative", "ats_score": 72, "outcome": "rejected", "outcome_date": "2026-03-26T10:00:00Z", "days_to_response": 7, "notes": "Form rejection email"},
+  {"app_id": "app_out003", "company": "DataFlow AI", "title": "Head of Data Engineering", "applied_at": "2026-03-20T10:00:00Z", "resume_strategy": "aggressive", "ats_score": 85, "outcome": "offer", "outcome_date": "2026-03-27T10:00:00Z", "days_to_response": 7, "notes": "Offer at $265K base + equity"},
+  {"app_id": "app_out004", "company": "Nexus Labs", "title": "Staff Engineer", "applied_at": "2026-03-20T10:00:00Z", "resume_strategy": "conservative", "ats_score": 68, "outcome": "ghosted", "outcome_date": "2026-03-28T10:00:00Z", "days_to_response": 8, "notes": "No response after 8 days"},
+  {"app_id": "app_out005", "company": "MegaCorp Tech", "title": "Senior Engineering Manager", "applied_at": "2026-03-21T10:00:00Z", "resume_strategy": "aggressive", "ats_score": 90, "outcome": "interview", "outcome_date": "2026-03-25T10:00:00Z", "days_to_response": 4, "notes": "Technical phone screen"}
+]

@@ -1,0 +1,61 @@
+---
+name: job-status
+description: Dashboard of all applications with outcome metrics. Usage: /job-status
+user_invocable: true
+---
+
+# Job Application Status
+
+## Step 1: Load Data
+
+1. Read `data/applications.json`
+2. Read `data/jobs.json` to get job titles/companies for each application
+3. Read `data/metrics/outcomes.json` for outcome data
+
+## Step 2: Summary Dashboard
+
+4. Show status counts:
+   ```
+   Application Summary
+   Total: X | Submitted: X | Screening: X | Interview: X | Offer: X | Rejected: X | Skipped: X
+   ```
+
+5. Show application table:
+   ```
+   | # | Company | Title | Status | Platform | Submitted | Days Ago | ATS Score | Notes |
+   ```
+
+## Step 3: Outcome Metrics
+
+6. If outcomes exist, compute and show:
+   ```
+   Outcome Metrics:
+   - Callback rate: X% (Y interviews / Z submissions)
+   - Avg days to first response: N days
+   - Best performing strategy: [conservative/aggressive] (X% vs Y% callback)
+   - Best performing platform: [greenhouse/lever/linkedin] (X% callback)
+   - Best performing company type: [startup/growth/enterprise]
+   ```
+
+## Step 4: Recommendations
+
+7. Generate actionable recommendations:
+   ```
+   Recommendations:
+   - [N] applications submitted 7+ days ago with no response — consider follow-up
+   - [Strategy X] outperforms [Strategy Y] by [Z]x — consider switching default
+   - [Platform X] has higher callback rate — prioritize when possible
+   - Cover letter applications have [X]% higher callback — write more cover letters
+   ```
+
+## Step 5: Actions
+
+8. Offer next actions:
+   ```
+   Actions:
+   - /update-outcome — Record interview, offer, or rejection
+   - /find-jobs — Search for more positions
+   - /full-pipeline — Run another application session
+   ```
+
+9. If user asks about a specific application, show full details including resume used, cover letter text, operator notes, and timeline.

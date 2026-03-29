@@ -1,0 +1,46 @@
+candidate:
+  name: "Test User"
+  email: "test@example.com"
+  phone: "+1 (555) 123-4567"
+  location: "New York, NY"
+  linkedin_url: "https://linkedin.com/in/testuser"
+  github_url: "https://github.com/testuser"
+  website: ""
+
+resume:
+  file: "tests/fixtures/sample_resume.txt"
+  tailoring_strategy: "moderate"
+
+search:
+  titles:
+    - "Senior Engineering Manager"
+    - "Director of Engineering"
+  locations:
+    - "Remote"
+    - "New York, NY"
+  remote_only: false
+  job_type: "fulltime"
+  sites:
+    - linkedin
+    - indeed
+    - glassdoor
+  hours_old: 72
+  results_per_query: 20
+  min_salary: 0
+  excluded_companies: []
+
+application:
+  work_authorization: "US Authorized"
+  visa_sponsorship_needed: false
+  salary_expectation: 250000
+  willing_to_relocate: false
+  years_of_experience: 12
+  education_level: "MS"
+  platforms: ["greenhouse", "lever"]
+  auto_apply: false
+
+safety:
+  max_applications_per_day: 15
+  delay_between_applications_seconds: 180
+  require_screenshot_approval: true
+  require_approval_before_submit: true

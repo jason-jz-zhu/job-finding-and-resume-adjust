@@ -1,0 +1,40 @@
+ALEX CHEN
+alex.chen@email.com | +1 (555) 987-6543 | San Francisco, CA
+linkedin.com/in/alexchen | github.com/alexchen
+
+PROFESSIONAL SUMMARY
+Engineering leader with 12 years of experience building and scaling distributed systems and engineering teams. Led organizations of 8-25 engineers delivering high-throughput data platforms and cloud infrastructure. Track record of reducing infrastructure costs by 40% while improving system reliability to 99.99% uptime.
+
+SKILLS
+Python, Go, Java, Kubernetes, AWS, GCP, Terraform, Docker, Kafka, Spark, PostgreSQL, Redis, CI/CD, System Design, Team Leadership, Agile, Microservices, Distributed Systems, Monitoring, Incident Management
+
+WORK EXPERIENCE
+
+Engineering Manager | TechCorp Inc | San Francisco, CA | 2022 - Present
+- Manage team of 12 engineers building cloud infrastructure platform serving 500+ microservices
+- Reduced AWS infrastructure costs by $2.1M annually through right-sizing and spot instance adoption
+- Established incident management process reducing MTTR from 4 hours to 45 minutes
+- Led migration from monolith to microservices architecture, improving deployment frequency 10x
+- Hired and onboarded 8 engineers in 12 months, maintaining team velocity throughout
+
+Senior Software Engineer | DataPipe Systems | New York, NY | 2018 - 2022
+- Designed and built real-time data pipeline processing 5M events/day using Kafka and Spark
+- Led team of 5 engineers as tech lead for the data ingestion platform
+- Implemented automated testing pipeline reducing production bugs by 60%
+- Built monitoring and alerting system using Prometheus and Grafana, achieving 99.95% uptime
+- Mentored 3 junior engineers, 2 of whom were promoted within 18 months
+
+Software Engineer | WebStart Inc | Boston, MA | 2014 - 2018
+- Built backend services for e-commerce platform handling $50M GMV annually
+- Designed RESTful APIs serving 10K requests/second with sub-100ms p99 latency
+- Implemented database sharding strategy that scaled PostgreSQL from 1TB to 20TB
+- Contributed to open-source Kubernetes operator adopted by 200+ companies
+
+EDUCATION
+
+M.S. Computer Science | Stanford University | 2014
+B.S. Computer Science | MIT | 2012
+
+CERTIFICATIONS
+AWS Solutions Architect Professional | 2023
+Certified Kubernetes Administrator (CKA) | 2022

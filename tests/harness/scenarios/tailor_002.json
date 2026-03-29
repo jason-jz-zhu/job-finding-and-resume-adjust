@@ -1,0 +1,29 @@
+{
+  "scenario_id": "tailor_002",
+  "area": "resume_tailoring",
+  "description": "Aggressive tailoring for FinTech Pro (job_gh002def). User instructs 'emphasize distributed systems and stakeholder management' and selects Option B.",
+  "preconditions": {
+    "files_to_seed": {
+      "data/config/candidate.yaml": "tests/fixtures/sample_candidate.yaml",
+      "data/jobs.json": "tests/fixtures/sample_jobs.json",
+      "data/resumes.json": "[]"
+    }
+  },
+  "user_messages": [
+    "/tailor-resume job_gh002def",
+    "emphasize distributed systems and stakeholder management",
+    "Option B"
+  ],
+  "definition_of_done": [
+    {"check": "file_exists", "path": "data/resumes.json"},
+    {"check": "json_valid", "path": "data/resumes.json"},
+    {"check": "json_min_items", "path": "data/resumes.json", "count": 1},
+    {"check": "agent_paused_for_input", "count": 2},
+    {"check": "output_contains", "text": "Option A"},
+    {"check": "output_contains", "text": "Option B"},
+    {"check": "output_contains", "text": "distributed systems"},
+    {"check": "output_contains", "text": "stakeholder"}
+  ],
+  "max_rounds": 2,
+  "timeout_seconds": 180
+}

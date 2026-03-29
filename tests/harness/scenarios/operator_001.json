@@ -1,0 +1,22 @@
+{
+  "scenario_id": "operator_001",
+  "area": "operator",
+  "description": "Onboard new client Alice Johnson. Operator provides Alice's details. Verify data/clients/alice-johnson/candidate.yaml is created with correct name and contact fields.",
+  "preconditions": {
+    "files_to_seed": {
+      "data/clients/.keep": ""
+    }
+  },
+  "user_messages": [
+    "/onboard-client",
+    "Alice Johnson, alice.johnson@example.com, +1 (555) 111-2222, Remote US, Product Manager"
+  ],
+  "definition_of_done": [
+    {"check": "file_exists", "path": "data/clients/alice-johnson/candidate.yaml"},
+    {"check": "agent_paused_for_input", "count": 1},
+    {"check": "output_contains", "text": "Alice Johnson"},
+    {"check": "output_contains", "text": "alice-johnson"}
+  ],
+  "max_rounds": 2,
+  "timeout_seconds": 120
+}

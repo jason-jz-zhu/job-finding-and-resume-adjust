@@ -1,0 +1,32 @@
+{
+  "scenario_id": "search_001",
+  "area": "job_search",
+  "description": "Basic job search with deduplication. 15 mock jobs (5 duplicates) should produce 10 unique results.",
+  "preconditions": {
+    "files_to_seed": {
+      "data/config/candidate.yaml": "tests/fixtures/sample_candidate.yaml",
+      "data/jobs.json": "[]",
+      "data/search_strategy.json": "{}"
+    },
+    "mcp_mock": {
+      "scrape_jobs": {"response_file": "mock_scrape_results.json"}
+    }
+  },
+  "user_messages": [
+    "/find-jobs",
+    "go",
+    "top 5"
+  ],
+  "definition_of_done": [
+    {"check": "file_exists", "path": "data/jobs.json"},
+    {"check": "json_valid", "path": "data/jobs.json"},
+    {"check": "json_min_items", "path": "data/jobs.json", "count": 5},
+    {"check": "no_duplicate_urls", "path": "data/jobs.json"},
+    {"check": "file_exists", "path": "data/search_strategy.json"},
+    {"check": "agent_paused_for_input", "count": 2},
+    {"check": "output_contains", "text": "Score"},
+    {"check": "tool_called", "tool": "scrape_jobs"}
+  ],
+  "max_rounds": 2,
+  "timeout_seconds": 120
+}

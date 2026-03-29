@@ -1,0 +1,29 @@
+{
+  "scenario_id": "search_003",
+  "area": "job_search",
+  "description": "Append without clobbering: jobs.json pre-seeded with 3 existing jobs. Mock returns 8 new jobs (2 overlap with existing). Final jobs.json should contain exactly 9 unique jobs.",
+  "preconditions": {
+    "files_to_seed": {
+      "data/config/candidate.yaml": "tests/fixtures/sample_candidate.yaml",
+      "data/jobs.json": "[{\"id\":\"job_gh001abc\",\"title\":\"Senior Engineering Manager\",\"company\":\"CloudScale Inc\",\"url\":\"https://boards.greenhouse.io/cloudscale/jobs/4567890\",\"platform\":\"greenhouse\",\"status\":\"new\"},{\"id\":\"job_gh002def\",\"title\":\"Director of Engineering\",\"company\":\"FinTech Pro\",\"url\":\"https://boards.greenhouse.io/fintechpro/jobs/7891234\",\"platform\":\"greenhouse\",\"status\":\"new\"},{\"id\":\"job_lv001jkl\",\"title\":\"Staff Engineer, Platform\",\"company\":\"Nexus Labs\",\"url\":\"https://jobs.lever.co/nexuslabs/abcd1234-ef56-7890-abcd-ef1234567890\",\"platform\":\"lever\",\"status\":\"new\"}]",
+      "data/search_strategy.json": "{}"
+    },
+    "mcp_mock": {
+      "scrape_jobs": {"response_file": "mock_scrape_results.json"}
+    }
+  },
+  "user_messages": [
+    "/find-jobs",
+    "go"
+  ],
+  "definition_of_done": [
+    {"check": "file_exists", "path": "data/jobs.json"},
+    {"check": "json_valid", "path": "data/jobs.json"},
+    {"check": "json_min_items", "path": "data/jobs.json", "count": 9},
+    {"check": "no_duplicate_urls", "path": "data/jobs.json"},
+    {"check": "tool_called", "tool": "scrape_jobs"},
+    {"check": "agent_paused_for_input", "count": 1}
+  ],
+  "max_rounds": 2,
+  "timeout_seconds": 120
+}

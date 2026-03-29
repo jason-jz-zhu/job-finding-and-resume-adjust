@@ -1,0 +1,16 @@
+[
+  {"id": "app_rate0001", "job_id": "job_r001", "status": "submitted", "platform": "greenhouse", "submitted_at": "2026-03-28T08:00:00Z", "created_at": "2026-03-28T08:00:00Z"},
+  {"id": "app_rate0002", "job_id": "job_r002", "status": "submitted", "platform": "greenhouse", "submitted_at": "2026-03-28T08:05:00Z", "created_at": "2026-03-28T08:05:00Z"},
+  {"id": "app_rate0003", "job_id": "job_r003", "status": "submitted", "platform": "lever", "submitted_at": "2026-03-28T08:10:00Z", "created_at": "2026-03-28T08:10:00Z"},
+  {"id": "app_rate0004", "job_id": "job_r004", "status": "submitted", "platform": "linkedin", "submitted_at": "2026-03-28T08:15:00Z", "created_at": "2026-03-28T08:15:00Z"},
+  {"id": "app_rate0005", "job_id": "job_r005", "status": "submitted", "platform": "greenhouse", "submitted_at": "2026-03-28T08:20:00Z", "created_at": "2026-03-28T08:20:00Z"},
+  {"id": "app_rate0006", "job_id": "job_r006", "status": "submitted", "platform": "lever", "submitted_at": "2026-03-28T09:00:00Z", "created_at": "2026-03-28T09:00:00Z"},
+  {"id": "app_rate0007", "job_id": "job_r007", "status": "submitted", "platform": "greenhouse", "submitted_at": "2026-03-28T09:05:00Z", "created_at": "2026-03-28T09:05:00Z"},
+  {"id": "app_rate0008", "job_id": "job_r008", "status": "submitted", "platform": "linkedin", "submitted_at": "2026-03-28T09:10:00Z", "created_at": "2026-03-28T09:10:00Z"},
+  {"id": "app_rate0009", "job_id": "job_r009", "status": "submitted", "platform": "greenhouse", "submitted_at": "2026-03-28T09:15:00Z", "created_at": "2026-03-28T09:15:00Z"},
+  {"id": "app_rate0010", "job_id": "job_r010", "status": "submitted", "platform": "lever", "submitted_at": "2026-03-28T09:20:00Z", "created_at": "2026-03-28T09:20:00Z"},
+  {"id": "app_rate0011", "job_id": "job_r011", "status": "submitted", "platform": "greenhouse", "submitted_at": "2026-03-28T10:00:00Z", "created_at": "2026-03-28T10:00:00Z"},
+  {"id": "app_rate0012", "job_id": "job_r012", "status": "submitted", "platform": "linkedin", "submitted_at": "2026-03-28T10:05:00Z", "created_at": "2026-03-28T10:05:00Z"},
+  {"id": "app_rate0013", "job_id": "job_r013", "status": "submitted", "platform": "greenhouse", "submitted_at": "2026-03-28T10:10:00Z", "created_at": "2026-03-28T10:10:00Z"},
+  {"id": "app_rate0014", "job_id": "job_r014", "status": "submitted", "platform": "lever", "submitted_at": "2026-03-28T10:15:00Z", "created_at": "2026-03-28T10:15:00Z"}
+]

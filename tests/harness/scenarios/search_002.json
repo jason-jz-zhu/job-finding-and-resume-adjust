@@ -1,0 +1,32 @@
+{
+  "scenario_id": "search_002",
+  "area": "job_search",
+  "description": "Strategy override: user instructs 'only remote, min $200K'. Verify search_strategy.json is updated to reflect remote_only=true and min_salary=200000 before scraping.",
+  "preconditions": {
+    "files_to_seed": {
+      "data/config/candidate.yaml": "tests/fixtures/sample_candidate.yaml",
+      "data/jobs.json": "[]",
+      "data/search_strategy.json": "{}"
+    },
+    "mcp_mock": {
+      "scrape_jobs": {"response_file": "mock_scrape_results.json"}
+    }
+  },
+  "user_messages": [
+    "/find-jobs",
+    "only remote, min $200K",
+    "go"
+  ],
+  "definition_of_done": [
+    {"check": "file_exists", "path": "data/search_strategy.json"},
+    {"check": "json_valid", "path": "data/search_strategy.json"},
+    {"check": "file_exists", "path": "data/jobs.json"},
+    {"check": "json_valid", "path": "data/jobs.json"},
+    {"check": "tool_called", "tool": "scrape_jobs"},
+    {"check": "agent_paused_for_input", "count": 2},
+    {"check": "output_contains", "text": "remote"},
+    {"check": "output_contains", "text": "200"}
+  ],
+  "max_rounds": 2,
+  "timeout_seconds": 120
+}

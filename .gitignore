@@ -1,0 +1,46 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.venv/
+venv/
+env/
+.env
+
+# Data (user-specific)
+data/config/
+data/resumes/
+data/jobs.json
+data/applications.json
+data/resumes.json
+data/search_strategy.json
+data/metrics/
+data/exports/
+data/browser-profile/
+data/clients/*/
+!data/clients/.template/
+data/operator/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test
+.pytest_cache/
+.coverage
+htmlcov/
+tests/harness/workspace/
+tests/harness/logs/*.json
+!tests/harness/logs/.gitkeep
+
+# Claude plans (agent-generated)
+.claude/plans/*-agent-*.md

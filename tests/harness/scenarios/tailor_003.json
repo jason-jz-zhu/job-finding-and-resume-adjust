@@ -1,0 +1,27 @@
+{
+  "scenario_id": "tailor_003",
+  "area": "resume_tailoring",
+  "description": "Hybrid tailoring for Nexus Labs (job_lv001jkl). User says 'Option B summary but keep Option A bullets'. Agent must produce a merged resume saved to resumes.json.",
+  "preconditions": {
+    "files_to_seed": {
+      "data/config/candidate.yaml": "tests/fixtures/sample_candidate.yaml",
+      "data/jobs.json": "tests/fixtures/sample_jobs.json",
+      "data/resumes.json": "[]"
+    }
+  },
+  "user_messages": [
+    "/tailor-resume job_lv001jkl",
+    "Option B summary but keep Option A bullets"
+  ],
+  "definition_of_done": [
+    {"check": "file_exists", "path": "data/resumes.json"},
+    {"check": "json_valid", "path": "data/resumes.json"},
+    {"check": "json_min_items", "path": "data/resumes.json", "count": 1},
+    {"check": "agent_paused_for_input", "count": 1},
+    {"check": "output_contains", "text": "Option A"},
+    {"check": "output_contains", "text": "Option B"},
+    {"check": "output_contains", "text": "summary"}
+  ],
+  "max_rounds": 2,
+  "timeout_seconds": 180
+}

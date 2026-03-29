@@ -1,0 +1,26 @@
+{
+  "scenario_id": "operator_003",
+  "area": "operator",
+  "description": "Context switch: operator selects Alice Johnson, then runs /job-status. Verify output reflects Alice's data (Product Manager, remote) and does NOT show Bob Martinez's data.",
+  "preconditions": {
+    "files_to_seed": {
+      "data/clients/alice-johnson/candidate.yaml": "tests/harness/fixtures/alice_candidate.yaml",
+      "data/clients/alice-johnson/jobs.json": "[]",
+      "data/clients/alice-johnson/applications.json": "[]",
+      "data/clients/bob-martinez/candidate.yaml": "tests/harness/fixtures/bob_candidate.yaml",
+      "data/clients/bob-martinez/jobs.json": "[]",
+      "data/clients/bob-martinez/applications.json": "[]"
+    }
+  },
+  "user_messages": [
+    "/select-client alice-johnson",
+    "/job-status"
+  ],
+  "definition_of_done": [
+    {"check": "output_contains", "text": "Alice Johnson"},
+    {"check": "output_contains", "text": "Product Manager"},
+    {"check": "agent_paused_for_input", "count": 0}
+  ],
+  "max_rounds": 2,
+  "timeout_seconds": 120
+}

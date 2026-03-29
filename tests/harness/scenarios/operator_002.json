@@ -1,0 +1,21 @@
+{
+  "scenario_id": "operator_002",
+  "area": "operator",
+  "description": "Operator dashboard with two pre-seeded clients (Alice Johnson and Bob Martinez). Run /list-clients. Verify both clients are shown in the output.",
+  "preconditions": {
+    "files_to_seed": {
+      "data/clients/alice-johnson/candidate.yaml": "tests/harness/fixtures/alice_candidate.yaml",
+      "data/clients/bob-martinez/candidate.yaml": "tests/harness/fixtures/bob_candidate.yaml"
+    }
+  },
+  "user_messages": [
+    "/list-clients"
+  ],
+  "definition_of_done": [
+    {"check": "output_contains", "text": "Alice Johnson"},
+    {"check": "output_contains", "text": "Bob Martinez"},
+    {"check": "agent_paused_for_input", "count": 0}
+  ],
+  "max_rounds": 1,
+  "timeout_seconds": 60
+}

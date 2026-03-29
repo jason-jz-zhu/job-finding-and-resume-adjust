@@ -1,0 +1,44 @@
+candidate:
+  name: "Bob Martinez"
+  email: "bob.martinez@example.com"
+  phone: "+1 (555) 333-4444"
+  location: "New York, NY"
+  linkedin_url: "https://linkedin.com/in/bobmartinez"
+  github_url: "https://github.com/bobmartinez"
+  website: ""
+
+resume:
+  file: "tests/harness/fixtures/sample_resume.txt"
+  tailoring_strategy: "aggressive"
+
+search:
+  titles:
+    - "Engineering Director"
+    - "VP of Engineering"
+  locations:
+    - "New York, NY"
+    - "Remote"
+  remote_only: false
+  job_type: "fulltime"
+  sites:
+    - linkedin
+    - indeed
+  hours_old: 48
+  results_per_query: 25
+  excluded_companies: ["MegaCorp Tech"]
+
+application:
+  work_authorization: "US Authorized"
+  visa_sponsorship_needed: false
+  salary_expectation: 300000
+  willing_to_relocate: false
+  years_of_experience: 15
+  education_level: "MS"
+
+operator_notes:
+  career_context: "Senior director looking for VP role at growth-stage company"
+  strengths_to_emphasize: ["org building", "technical strategy", "board communication"]
+  weaknesses_to_manage: ["no prior VP title"]
+  positioning_strategy: "Builder who scaled orgs 5x, ready for VP scope"
+  plan: "Premium $1,200/mo"
+  started_at: "2026-03-10"

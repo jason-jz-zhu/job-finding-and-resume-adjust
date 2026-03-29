@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "jobspy": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["jobspy-mcp-server"]
+    },
+    "api-submitter": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["mcp-servers/api-submitter/server.py"]
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@0.0.41",
+        "--caps=vision",
+        "--user-data-dir=data/browser-profile"
+      ]
+    }
+  }
+}
