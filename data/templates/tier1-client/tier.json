@@ -1,0 +1,21 @@
+{
+  "client_id": "",
+  "current_tier": "position_finder",
+  "tier_history": [
+    {
+      "tier": "position_finder",
+      "purchased_at": "",
+      "product": "",
+      "price_paid": 0,
+      "categories_included": 0,
+      "cover_letters_included": 0
+    }
+  ],
+  "usage": {
+    "categories_created": 0,
+    "cover_letters_generated": 0,
+    "cover_letter_credits_remaining": 0,
+    "applications_tracked": 0,
+    "interviews_achieved": 0
+  }
+}

@@ -1,6 +1,6 @@
 # Job Application Agent
 
-You (Claude) are the brain. You do all the thinking — ranking, deduplication, resume tailoring, ATS scoring, cover letters, application tracking. MCP servers handle only what you can't: web scraping, file uploads, and browser automation.
+You (Claude) are the brain. You do all the thinking — ranking, deduplication, resume tailoring, ATS scoring, cover letters, application tracking. MCP servers handle only external I/O: web scraping, file uploads, HTTP submission, and optional browser automation.
 
 ## Architecture
 
@@ -11,8 +11,53 @@ You (Claude) are the brain. You do all the thinking — ranking, deduplication, 
 
 Everything else is you + built-in tools:
 - **Read/Write**: Persist data to JSON files, read candidate config and resumes
-- **Skills**: Generate DOCX/PDF resumes via `/docx` and `/pdf` skills
+- **Skills**: 13 slash commands (see below)
 - **Conversation**: Resume tailoring, ATS scoring, cover letters, ranking, dedup — you do these directly
+
+## 13 Skills
+
+**`/diagnose` is the entry point. Everything else follows from the diagnosis.**
+
+```
+/diagnose → know your problem
+  → /tailor-resume → fix the problem
+    → /apply → apply with the fix
+      → /update-outcome → did the fix work?
+        → /diagnose again → iterate with data
+```
+
+| Category | Skill | Purpose |
+|----------|-------|---------|
+| **Diagnosis (START HERE)** | `/diagnose` | Find out WHY you're not getting interviews. 3-layer analysis. |
+| Core Workflow | `/find-jobs` | Search, dedup, rank, strategic grouping |
+| | `/tailor-resume` | JD analysis, Option A/B, expert-guided rewrite |
+| | `/apply` | Pre-apply briefing, submission guide, API or browser submission with approval |
+| | `/full-pipeline` | All phases: diagnose → search → tailor → apply → track |
+| Assessment | `/ats-score` | ATS compatibility score (0-100) vs a JD |
+| | `/assess-readiness` | Per-category readiness score + improvement plan |
+| Tracking | `/job-status` | Application dashboard + outcome metrics |
+| | `/update-outcome` | Record interview/offer/rejection |
+| | `/debrief` | Post-interview analysis: what went well, concerns, next round prep |
+| | `/daily-briefing` | Daily intelligence: new jobs, signals, follow-ups |
+| Operator | `/operator-dashboard` | Multi-client management + revenue |
+| | `/onboard-client` | Structured client intake |
+
+## Category System
+
+Jobs are grouped into categories by company stage × role type × industry. One resume per category, cover letters per company. 8 categories for engineering leadership:
+
+| Cat | Name | Key Positioning |
+|-----|------|----------------|
+| A | BigTech Infrastructure IC | Planet-scale reliability |
+| B | BigTech Engineering Leadership | Org builder inside large companies |
+| C | Growth-Stage SaaS Infrastructure | Platform builder who ships |
+| D | Growth-Stage Product Leadership | Ships user-facing product fast |
+| E | Fintech / Regulated Industry | Trustworthy systems |
+| F | Data / ML / AI Platform | Infrastructure for ML |
+| G | Startup / Early-Stage | Hands-on builder |
+| H | VP / Executive Level | Engineering → business outcomes |
+
+A typical job seeker targets 2-4 categories.
 
 ## Two Modes
 
@@ -25,6 +70,12 @@ Everything else is you + built-in tools:
 - Use `/operator-dashboard` to see all clients, switch between them
 - Use `/onboard-client` to add new clients
 - Template at `data/clients/.template/` — copy for each new client
+
+**Product tiers** (operator mode): each client is on one of two tiers (full definitions in `docs/product-tiers.md`):
+- **Tier 1 — Position Finder** (`position_finder`): self-serve + AI. Job discovery, lite readiness scores, AI category resumes, per-company cover letters. No guarantee.
+- **Tier 2 — Career Readiness Program** (`career_readiness`): everything in Tier 1 plus expert-reviewed readiness assessment, 10-item checklist, interview prep, mock interviews, salary research, tracked applications, and the guarantee (3 interviews in 60 days or refund).
+
+A client's tier lives in `data/clients/{name}/tier.json` (purchase history + usage counters) and `data/clients/{name}/categories.json` (category assignments, readiness scores, checklist, guarantee tracking). Starter templates: `data/templates/tier1-client/` and `data/templates/tier2-client/` — copy the matching one during onboarding. The tier gates what skills should offer: e.g. expert assessment, mock interviews, and guarantee tracking are Tier 2 only; for Tier 1 clients, surface upgrade prompts when callback rates are low.
 
 When in operator mode, all skills read from the current client's folder instead of the top-level `data/` directory.
 
@@ -39,10 +90,15 @@ All persistence is JSON. You read and write these directly.
 | `data/config/candidate.yaml` | User profile: name, email, target roles, preferences |
 | `data/resumes/` | Resume files (DOCX/PDF) |
 | `data/jobs.json` | Discovered jobs from searches |
+| `data/network/linkedin_connections.csv` | Optional user-exported 1st-degree LinkedIn connections for warm-intro matching |
+| `data/contacts.json` | Optional known contacts, recruiters, and likely hiring managers from user notes or approved providers |
+| `data/hiring_signals.json` | Optional low-risk hiring signals: public snippets, reposts, company hiring notes |
 | `data/applications.json` | Application tracking |
 | `data/resumes.json` | Resume metadata (base + tailored versions) |
 | `data/search_strategy.json` | Operator's targeting preferences per session |
 | `data/metrics/outcomes.json` | Application outcomes for learning (callbacks, interviews, offers) |
+| `data/diagnostic.json` | Career diagnosis: core problem, 3-layer scores, fix plan, before/after metrics (created by `/diagnose`) |
+| `data/readiness.json` | Per-category readiness scores + improvement plan (created by `/assess-readiness`) |
 
 ### Operator Mode (multi-client)
 
@@ -51,13 +107,40 @@ All persistence is JSON. You read and write these directly.
 | `data/clients/{name}/candidate.yaml` | Client profile |
 | `data/clients/{name}/resumes/` | Client's resume files |
 | `data/clients/{name}/jobs.json` | Client's job search results |
+| `data/clients/{name}/network/linkedin_connections.csv` | Client's optional exported 1st-degree LinkedIn connections |
+| `data/clients/{name}/contacts.json` | Client-specific contacts, recruiters, and likely hiring managers |
+| `data/clients/{name}/hiring_signals.json` | Client-specific hiring signals and public snippets |
 | `data/clients/{name}/applications.json` | Client's applications |
 | `data/clients/{name}/resumes.json` | Client's resume metadata |
-| `data/clients/.template/` | Template for new clients |
+| `data/clients/{name}/tier.json` | Client's product tier, purchase history, usage counters |
+| `data/clients/{name}/categories.json` | Category assignments, readiness scores, checklist, guarantee tracking |
+| `data/clients/.template/` | Template for new clients (operational files) |
+| `data/templates/tier1-client/`, `tier2-client/` | Tier starter templates (`tier.json` + `categories.json`) — copy the matching one at onboarding |
 | `data/operator/revenue.json` | Operator revenue tracking |
 | `data/metrics/outcomes.json` | Cross-client outcome data (shared) |
+| `data/clients/{name}/diagnostic.json` | Client's career diagnosis (created by `/diagnose`) |
 
 ### JSON Schemas
+
+**data/diagnostic.json** — the diagnosis (created by `/diagnose`, read by all other skills):
+```json
+{
+  "diagnosed_at": "2026-03-31T10:00:00Z",
+  "core_problem": "positioning mismatch — resume tells big-company story, targeting startups",
+  "layers": {
+    "ats": {"score": 62, "status": "borderline", "missing_keywords": ["observability", "cost optimization"]},
+    "recruiter_scan": {"score": 45, "quantified_bullets": 3, "total_bullets": 12},
+    "positioning": {"resume_story": "big company infrastructure manager", "target_needs": "platform builder", "gap": "high"}
+  },
+  "category_scores": {"growth_saas": 52, "bigtech_em": 78, "startup": 45},
+  "fixes_prescribed": [
+    {"id": 1, "priority": "critical", "description": "Rewrite summary", "status": "completed"},
+    {"id": 2, "priority": "high", "description": "Add keywords", "status": "pending"}
+  ],
+  "pre_diagnosis": {"applications": 50, "callbacks": 2, "callback_rate": 0.04},
+  "post_diagnosis": {"applications": 15, "callbacks": 5, "callback_rate": 0.33}
+}
+```
 
 **data/jobs.json** — array of:
 ```json
@@ -74,7 +157,48 @@ All persistence is JSON. You read and write these directly.
   "source": "linkedin",
   "found_at": "2026-03-15T10:00:00Z",
   "relevance_score": null,
+  "opportunity_score": null,
+  "role_fit_score": null,
+  "company_fit_score": null,
+  "hiring_signal_score": null,
+  "warm_intro_score": null,
+  "hm_confidence_score": null,
+  "warm_intro_paths": [],
+  "likely_hiring_managers": [],
+  "hiring_signals": [],
+  "recommended_action": "",
   "status": "new"
+}
+```
+
+**data/contacts.json** — optional array of:
+```json
+{
+  "id": "contact_<8char>",
+  "name": "Alice Zhang",
+  "company": "Acme Corp",
+  "title": "Staff Engineer",
+  "linkedin_url": "https://www.linkedin.com/in/alice",
+  "email": "",
+  "relationship": "1st-degree LinkedIn connection",
+  "source": "linkedin_connections_csv",
+  "notes": "Former coworker; strong referral path",
+  "created_at": "2026-03-15T10:00:00Z"
+}
+```
+
+**data/hiring_signals.json** — optional array of:
+```json
+{
+  "id": "signal_<8char>",
+  "company": "Acme Corp",
+  "type": "public_hiring_post",
+  "source": "public_search",
+  "url": "https://www.linkedin.com/posts/...",
+  "snippet": "My team is hiring...",
+  "related_job_id": "job_xxx",
+  "confidence": "medium",
+  "found_at": "2026-03-15T10:00:00Z"
 }
 ```
 
@@ -140,7 +264,7 @@ Status values: draft, submitted, screening, interview, offer, rejected, withdraw
 
 ## The 4-Step Workflow
 
-### Step 1: Find Jobs
+### Step 1: Find Jobs / Opportunities
 
 1. Read `data/config/candidate.yaml` for target titles, locations, sites
 2. For each title, call `scrape_jobs` from jobspy MCP:
@@ -153,8 +277,20 @@ Status values: draft, submitted, screening, interview, offer, rejected, withdraw
    - Location match to preferences
    - Salary fit (if available)
    - Skills overlap with candidate profile
-5. Save to `data/jobs.json` (append new, skip existing by URL)
-6. Present as a ranked table and ask user which to pursue
+5. If running Opportunity Search, enrich jobs with:
+   - Warm intro paths from `data/network/linkedin_connections.csv` or `data/contacts.json`
+   - Hiring signals from job freshness, reposts, company job volume changes, and `data/hiring_signals.json`
+   - Likely hiring managers from `data/contacts.json` or approved third-party contact data if already configured
+6. Compute opportunity score:
+   - Role fit: 40%
+   - Company fit: 15%
+   - Hiring signal: 15%
+   - Warm intro: 20%
+   - Hiring manager confidence: 10%
+7. Save to `data/jobs.json` (append new, skip existing by URL, update enrichment for existing URLs)
+8. Present as an opportunity-ranked table and ask user which to pursue
+
+**LinkedIn safety boundary**: Do not use Playwright to log into LinkedIn for post search, people search, profile viewing, or messaging. Use user-exported connection data and public search snippets only.
 
 ### Step 2: Tailor Resume
 
@@ -222,6 +358,22 @@ You are autonomous by default — do all the work yourself. But PAUSE at these s
 | After resume tailoring | Option A (conservative) vs Option B (aggressive) with scores | "Which option? Or hybrid guidance?" |
 | Before each application | Pre-apply briefing: method, resume, fields, strategic context | "Cover letter? LinkedIn outreach? Timing? Skip?" |
 | Between pipeline phases | Checkpoint: N tailored, N ready to submit | "Proceed with all? Or adjust the list?" |
+
+### Expert Prompt Triggers (Daily Intelligence + Ongoing)
+
+Beyond the strategic pause points above, the system also prompts the expert when daily intelligence or ongoing monitoring detects something requiring human judgment:
+
+| AI Detects | Prompts Expert With |
+|-----------|-------------------|
+| New job with 90%+ relevance score | "Worth prioritizing? Custom cover letter needed?" |
+| Target company layoff/hiring news | "Remove from list / Keep (backfill opportunity) / Wait 3 months?" |
+| Client's ex-colleague joined target company | "Write intro email? Referral opportunity?" |
+| Application pending 7+ days, no response | "Follow up? Do you know this company's typical response time?" |
+| Callback rate dropped below 20% | "Strategy adjustment? Switch category? Change keyword emphasis?" |
+| Client received interview invitation | "What's this company's interview style? Schedule mock session?" |
+| Client received offer | "Package fair? What to negotiate? What can this company flex on?" |
+
+Expert responds in 30 seconds - 2 minutes per prompt. AI handles 95% of work, expert makes the critical 5% of decisions.
 
 ### How to Incorporate Guidance
 

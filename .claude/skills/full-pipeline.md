@@ -6,14 +6,25 @@ user_invocable: true
 
 # Full Job Application Pipeline
 
-Six phases with strategic checkpoints throughout.
+Seven phases. Starts with diagnosis.
 
-## Phase 0: Strategy Session (PAUSE)
+## Phase 0: Diagnosis (START HERE)
 
-1. Read `data/config/candidate.yaml` — summarize candidate profile
-2. Read `data/search_strategy.json` — load prior preferences if any
-3. Read `data/metrics/outcomes.json` — check prior results if any
-4. Present to operator:
+If this is the user's first time or they don't have a recent diagnosis:
+1. Run `/diagnose` — 3-layer analysis (ATS → Recruiter → Positioning)
+2. Show the core problem and fix plan
+3. Ask: "Does this diagnosis resonate? Should we fix these issues and start applying?"
+
+If user already has a recent diagnosis (`data/diagnostic.json` exists and < 7 days old):
+1. Show summary: "Last diagnosis: [core problem]. Fixes [X/Y] completed. Callback rate since: [Z%]."
+2. Ask: "Re-diagnose or continue with current plan?"
+
+## Phase 0.5: Strategy Session (PAUSE)
+
+3. Read `data/config/candidate.yaml` — summarize candidate profile
+4. Read `data/search_strategy.json` — load prior preferences if any
+5. Read `data/metrics/outcomes.json` — check prior results if any
+6. Present to operator:
    ```
    Candidate: [name], [years] years experience, targeting [roles]
 
@@ -29,7 +40,7 @@ Six phases with strategic checkpoints throughout.
    - Sites: [list]
    ```
 
-5. Ask operator for session strategy:
+7. Ask operator for session strategy:
    ```
    What's the goal for this session?
    Examples:
@@ -41,16 +52,16 @@ Six phases with strategic checkpoints throughout.
    Your strategy:
    ```
 
-6. Save strategy to `data/search_strategy.json` with timestamp
+8. Save strategy to `data/search_strategy.json` with timestamp
 
 ## Phase 1: Search
 
-7. Delegate to `/find-jobs` skill (includes its 2 pause points: pre-search targeting + post-search review)
-8. Operator selects which jobs to pursue
+9. Delegate to `/find-jobs` skill (includes its 2 pause points: pre-search targeting + post-search review)
+10. Operator selects which jobs to pursue
 
 ## Phase 2: Tailor
 
-9. For each selected job, delegate to `/tailor-resume` skill:
+11. For each selected job, delegate to `/tailor-resume` skill:
    - Show JD keyword analysis (PAUSE for guidance)
    - Generate Option A/B (PAUSE for choice)
    - Generate DOCX
@@ -58,7 +69,7 @@ Six phases with strategic checkpoints throughout.
 
 ## Phase 2.5: Pre-Apply Checkpoint (PAUSE)
 
-10. Show aggregated summary before applying:
+12. Show aggregated summary before applying:
     ```
     Ready to apply. Summary:
 
@@ -73,7 +84,7 @@ Six phases with strategic checkpoints throughout.
     Estimated time: ~[N] minutes ([M] API + [K] browser)
     ```
 
-11. Ask operator:
+13. Ask operator:
     ```
     Proceed with all [N]? Or adjust?
     Examples: "Go ahead with all", "Skip Airbnb — I want to reach out to their recruiter first",
@@ -83,7 +94,7 @@ Six phases with strategic checkpoints throughout.
 
 ## Phase 3: Apply
 
-12. For each approved application, delegate to `/apply` skill:
+14. For each approved application, delegate to `/apply` skill:
     - Show pre-apply briefing (PAUSE for guidance)
     - Submit via API or browser
     - Show confirmation
@@ -92,7 +103,7 @@ Six phases with strategic checkpoints throughout.
 
 ## Phase 4: Report
 
-13. Show session summary:
+15. Show session summary:
     ```
     Session Complete
 
@@ -109,7 +120,7 @@ Six phases with strategic checkpoints throughout.
 
 ## Phase 5: Post-Apply Check-in (PAUSE)
 
-14. Present next steps:
+16. Present next steps:
     ```
     What's next?
 
@@ -129,3 +140,4 @@ Six phases with strategic checkpoints throughout.
 - If any step fails, report error and ask operator how to proceed
 - Keep operator informed of progress throughout
 - Never submit without explicit approval
+- All Safety Rules from CLAUDE.md apply: max 15 applications/day, 3+ min between browser submissions, never fabricate resume content, pause on CAPTCHA, confirm salary/visa/work-auth values with user

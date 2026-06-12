@@ -3,14 +3,17 @@
 ## Current State
 
 **What's built and working:**
-- CLAUDE.md (agent playbook) — complete
-- 5 skills (find-jobs, tailor-resume, apply, job-status, full-pipeline) — complete
+- CLAUDE.md (agent playbook) — complete, 13 skills documented
+- 13 skills: diagnose, find-jobs, tailor-resume, apply, full-pipeline, job-status, update-outcome, debrief, onboard-client, operator-dashboard, assess-readiness, ats-score, daily-briefing
 - api-submitter MCP server (Greenhouse/Lever API POST) — 165 lines, 6 tests passing
 - .mcp.json (jobspy + api-submitter + playwright) — configured
 - candidate.yaml (real user profile) — filled
-- JSON persistence files (jobs/applications/resumes) — schema defined, empty
+- JSON persistence files (jobs/applications/resumes/search_strategy/outcomes/contacts/hiring_signals) — schema defined
 - Base resume DOCX — exists
+- Category system (8 categories) — designed in product-tiers.md
+- Harness test system — 18 scenarios, mock MCP server, evaluator checks
 - Business report & market research — complete
+- Stealth.js anti-detection for Playwright — created
 
 **What's NOT tested:**
 - No end-to-end run has ever happened
@@ -18,13 +21,28 @@
 - Playwright MCP not verified to open browser
 - /docx skill for resume generation not tested
 - Resume reading/parsing not tested
-- No multi-client support
+- Readiness score not tested against real candidates
+- Daily briefing data pipeline not tested
+- No multi-client support implemented
 
 ---
 
 ## Phase 1: Solo Operator Validation (Week 1-4)
 
-**Goal**: Help 5-10 people apply for jobs. Prove callback rate > 30%. Collect testimonials.
+**Goal**: Help 5-10 people apply for jobs. Measure whether the workflow can reach a 30%+ callback rate. Collect testimonials.
+
+### Step 1.0: Test Diagnosis (Day 1 — FIRST THING)
+
+```
+# In Claude Code, type:
+/diagnose
+```
+- Upload sample resume (tests/harness/fixtures/sample_resume.txt) + paste a real JD
+- Expected: 3-layer diagnostic report (ATS score, recruiter scan, positioning analysis)
+- Verify: core problem identified, category scores shown, fix plan generated
+- Verify: `data/diagnostic.json` created with correct schema
+
+**This is the most important test. If diagnosis doesn't work, nothing else matters.**
 
 ### Step 1.1: Verify MCP Servers (Day 1)
 
@@ -184,6 +202,36 @@ Based on Steps 1.1-1.7, fix everything that broke:
 
 **Done when**: Full pipeline works reliably 3 times in a row without errors.
 
+### Step 1.8a: Test ATS Score (Day 5-6)
+
+```
+/ats-score
+```
+- Paste a resume + JD
+- Verify: 0-100 score with breakdown (keyword match, skills, experience, formatting)
+- Verify: Shows matched keywords, missing keywords, weak mentions
+- Verify: Shows quick fixes with estimated score improvement
+
+### Step 1.8b: Test Readiness Assessment (Day 6)
+
+```
+/assess-readiness
+```
+- Expected: identifies 2-4 target categories from candidate.yaml
+- Verify: per-category score (0-100) with 5-dimension breakdown
+- Verify: shows top 3 gaps per category with fix suggestions
+- Verify: comparison table if multiple categories
+
+### Step 1.8c: Test Daily Briefing (Day 6-7)
+
+```
+/daily-briefing
+```
+- Expected: scans for new jobs, checks pending applications, generates briefing
+- Verify: shows new matching positions
+- Verify: shows follow-up reminders for pending applications
+- Verify: flags items for expert input (if in operator mode)
+
 ### Step 1.9: Help First 5 People (Week 2-3)
 
 Now use the validated system to help real people:
@@ -268,7 +316,7 @@ data/
 - [ ] Create `data/clients/` directory with example structure
 - [ ] Create onboarding template: `data/templates/new-client/` with empty candidate.yaml + empty JSONs
 - [ ] Update CLAUDE.md: add "Multi-Client Mode" section explaining how to switch clients
-- [ ] Update all 5 skills to support a `client` argument: `/find-jobs --client john-smith`
+- [ ] Update all 13 skills to support a `client` argument: `/find-jobs --client john-smith`
 
 **Effort**: 4-6 hours
 
@@ -283,7 +331,7 @@ After:  Read `data/clients/{client}/candidate.yaml`
         (if no client specified, ask user which client)
 ```
 
-Same pattern for all 5 skills. Add a `/switch-client` skill:
+Same pattern for all 13 skills (diagnose, find-jobs, tailor-resume, apply, full-pipeline, job-status, update-outcome, debrief, assess-readiness, ats-score, daily-briefing, onboard-client, operator-dashboard).
 
 **New skill: switch-client.md**
 ```
@@ -328,6 +376,46 @@ Create `data/metrics/outcomes.json` to track cross-client results:
 **Why**: This data becomes the moat. Over time you know: "This JD + this resume strategy = X% interview rate."
 
 **Effort**: 3-4 hours
+
+### Step 2.3a: Category System Implementation (Week 5-6)
+
+Implement the category-based package system:
+
+- [ ] Create category taxonomy config: `data/config/categories.yaml` with 8 categories (keywords, positioning, example companies per category)
+- [ ] Update `/find-jobs` to group results by category after ranking
+- [ ] Update `/tailor-resume` to generate ONE resume per category (not per job)
+- [ ] Create per-company cover letter generation within a category
+- [ ] Update file structure to use `categories/{category-name}/companies/{company}/`
+- [ ] Update `/assess-readiness` to score per-category (Lite: AI-only, Full: expert-reviewed)
+
+**Effort**: 6-8 hours
+
+### Step 2.3b: Daily Intelligence Pipeline (Week 6)
+
+Set up the daily briefing data pipeline:
+
+- [ ] Implement job freshness tracking (compare today's scrape vs yesterday's in jobs.json)
+- [ ] Implement repost detection (same company+title reappearing after removal)
+- [ ] Implement follow-up reminders (5-day, 14-day thresholds from applications.json)
+- [ ] Implement outcome credit incentive ("report outcome → 1 free cover letter")
+- [ ] Test `/daily-briefing` with real data for 5 days
+- [ ] Add expert prompt flags to daily briefing output
+
+**Effort**: 4-6 hours
+
+### Step 2.3c: Opportunity Search + Warm Intro Ranking (Week 6)
+
+Upgrade `/find-jobs` from a job list to an opportunity ranking system:
+
+- [ ] Add optional `data/network/linkedin_connections.csv` input from the user's manual LinkedIn export
+- [ ] Add `data/contacts.json` for known recruiters, likely hiring managers, and approved Apollo/PDL exports
+- [ ] Add `data/hiring_signals.json` for public hiring-post snippets, reposts, and company hiring notes
+- [ ] Update `/find-jobs` to compute `opportunity_score` from role fit, company fit, hiring signal, warm intro path, and HM confidence
+- [ ] Add "Fast / Opportunity / Deep" search depth options
+- [ ] Generate manual referral ask drafts when warm intro paths exist
+- [ ] Keep LinkedIn automation out of this workflow: no logged-in LinkedIn scraping, profile viewing, or messaging
+
+**Effort**: 4-6 hours for local-data MVP; +3-5 hours if adding Apollo/PDL API integration.
 
 ### Step 2.4: Client Onboarding Workflow (Week 6)
 

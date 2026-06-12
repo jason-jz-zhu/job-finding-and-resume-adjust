@@ -13,6 +13,8 @@ Multi-client management dashboard for operators serving job-seeking clients.
 1. Scan `data/clients/` directory for all client folders
 2. For each client folder, read:
    - `candidate.yaml` (name, target roles, plan)
+   - `tier.json` (product tier, purchase, usage counters) if exists
+   - `categories.json` (readiness scores, checklist progress, guarantee status) if exists
    - `applications.json` (application count, statuses)
    - `resumes.json` (resume count, latest tailoring)
    - `jobs.json` (job count)
@@ -28,13 +30,22 @@ JobAgent Operator Dashboard
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 CLIENTS (X active)
-| # | Client       | Plan      | Apps | Interviews | Callback | Status    | Revenue   |
-|---|-------------|-----------|------|------------|----------|-----------|-----------|
-| 1 | John Smith   | Premium   | 24   | 8 (33%)    | 33%      | Active    | $1,200/mo |
-| 2 | Sarah Lee    | Standard  | 15   | 5 (33%)    | 33%      | Active    | $800/mo   |
-| 3 | Mike Chen    | Premium   | 30   | 12 (40%)   | 40%      | Active    | $1,200/mo |
-| 4 | Lisa Wang    | Basic     | 8    | 2 (25%)    | 25%      | New       | $500/mo   |
+| # | Client       | Tier             | Apps | Interviews | Callback | Status    | Revenue |
+|---|-------------|------------------|------|------------|----------|-----------|---------|
+| 1 | John Smith   | Career Readiness | 24   | 8 (33%)    | 33%      | Active    | $699    |
+| 2 | Sarah Lee    | Position Finder  | 15   | 5 (33%)    | 33%      | Active    | $149    |
+| 3 | Mike Chen    | Career Readiness | 30   | 12 (40%)   | 40%      | Active    | $699    |
+| 4 | Lisa Wang    | Position Finder  | 8    | 2 (25%)    | 25%      | New       | $49     |
 ...
+
+GUARANTEE TRACKING (Tier 2 clients)
+| Client     | Interviews | Required | Deadline   | Days Left | Conditions Met | Risk |
+|-----------|------------|----------|------------|-----------|----------------|------|
+| John Smith | 2          | 3        | 2026-05-31 | 18        | 5/6            | ⚠ Follow up |
+| Mike Chen  | 4          | 3        | 2026-06-15 | 33        | 6/6            | ✓ Met |
+
+UPGRADE OPPORTUNITIES (Tier 1 clients with low callbacks)
+  - Sarah Lee: 64% readiness in target category, callback below Tier 2 average — suggest upgrade pitch
 
 OVERALL METRICS
   Total clients: X active, Y completed, Z paused
@@ -108,9 +119,9 @@ METRICS FOR THIS CLIENT
 ACTIONS FOR JOHN
   f  Find more jobs (/find-jobs with John's profile)
   t  Tailor resume for a job (/tailor-resume)
-  p  Prepare application package (/prepare-application)
+  p  Prepare application materials (/tailor-resume + /apply briefing)
   a  Apply to a job (/apply)
-  m  Mock interview (/mock-interview)
+  d  Debrief interview (/debrief)
   u  Update an outcome (/update-outcome)
   c  Client communication (draft status update email)
   ←  Back to dashboard
@@ -181,8 +192,8 @@ Cross-Client Strategy Review
 
 WHAT'S WORKING
   ✓ Aggressive tailoring: 42% callback (vs 18% conservative)
-  ✓ Greenhouse API submissions: 45% callback (highest platform)
-  ✓ Cover letters boost callbacks by 55% (include always)
+  ✓ Greenhouse/Lever package or API-assisted flow: 45% callback (highest submission path)
+  ✓ Custom cover letters: 55% callback lift in tracked examples
   ✓ "Cost optimization" keyword: 52% callback when in top 3 bullets
 
 WHAT'S NOT WORKING
@@ -194,7 +205,7 @@ WHAT'S NOT WORKING
 RECOMMENDATIONS
   1. Default all startup applications to aggressive tailoring
   2. Prioritize Greenhouse/Lever jobs over LinkedIn when possible
-  3. Always generate cover letters — the +55% callback lift justifies the time
+  3. Generate custom cover letters when the tracked data supports the lift
   4. For Workday companies, use Application Package mode (user self-submits)
   5. "Cost optimization" is the #1 keyword for EM roles — always include it
 ```
@@ -208,6 +219,8 @@ data/
 ├── clients/
 │   ├── john-smith/
 │   │   ├── candidate.yaml
+│   │   ├── tier.json          ← Product tier + purchase + usage
+│   │   ├── categories.json    ← Readiness scores + checklist + guarantee
 │   │   ├── resumes/
 │   │   ├── jobs.json
 │   │   ├── applications.json
@@ -215,6 +228,9 @@ data/
 │   ├── sarah-lee/
 │   │   └── ...
 │   └── ...
+├── templates/
+│   ├── tier1-client/          ← Starter tier.json + categories.json (Position Finder)
+│   └── tier2-client/          ← Starter tier.json + categories.json (Career Readiness)
 ├── metrics/
 │   └── outcomes.json          ← Cross-client outcome data
 ├── operator/

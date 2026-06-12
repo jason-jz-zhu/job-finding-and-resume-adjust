@@ -82,6 +82,8 @@ If platform is Lever:
 
 ## Step 4: Submit — Browser (LinkedIn / Indeed / Workday / API fallback)
 
+Browser sessions use the persistent profile at `data/browser-profile/` with anti-detection patches from `data/stealth.js` (see "Browser Session Setup" and platform risk warnings in CLAUDE.md — LinkedIn automation carries ~5-8% account restriction risk; Indeed's Cloudflare frequently blocks automation).
+
 **First-time only**: If operator hasn't logged into LinkedIn in the browser yet, say:
 "Before I can apply on LinkedIn, you need to log in once. I'll open the browser — please log into LinkedIn, then tell me to continue."
 
@@ -125,6 +127,10 @@ If platform requires browser:
     Cover letter: [yes/no]
 
     Track with /job-status or update outcome with /update-outcome
+
+    This application is testing diagnosis fix: [fix description from diagnostic.json]
+    Report the outcome in 5-7 days to verify the fix worked.
+    (Report outcome → earn 1 free cover letter credit)
     ```
 
 ## Safety

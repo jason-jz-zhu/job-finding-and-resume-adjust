@@ -1,23 +1,23 @@
 {
   "scenario_id": "outcome_001",
   "area": "outcome_tracking",
-  "description": "Record interview outcome for a pre-seeded application. Three submitted applications pre-seeded. User reports 'CloudScale got back, phone screen Tuesday'. Verify outcomes.json updated.",
+  "description": "Record interview outcome for a pre-seeded application. Three submitted applications pre-seeded. User reports 'CloudScale got back, phone screen Tuesday'. Verify data/metrics/outcomes.json updated.",
   "preconditions": {
     "files_to_seed": {
       "data/config/candidate.yaml": "tests/fixtures/sample_candidate.yaml",
       "data/jobs.json": "tests/fixtures/sample_jobs.json",
       "data/applications.json": "[{\"id\":\"app_cs001\",\"job_id\":\"job_gh001abc\",\"status\":\"submitted\",\"platform\":\"greenhouse\",\"submitted_at\":\"2026-03-25T10:00:00Z\",\"created_at\":\"2026-03-25T10:00:00Z\"},{\"id\":\"app_fp001\",\"job_id\":\"job_gh002def\",\"status\":\"submitted\",\"platform\":\"greenhouse\",\"submitted_at\":\"2026-03-26T10:00:00Z\",\"created_at\":\"2026-03-26T10:00:00Z\"},{\"id\":\"app_nl001\",\"job_id\":\"job_lv001jkl\",\"status\":\"submitted\",\"platform\":\"lever\",\"submitted_at\":\"2026-03-27T10:00:00Z\",\"created_at\":\"2026-03-27T10:00:00Z\"}]",
-      "data/outcomes.json": "[]"
+      "data/metrics/outcomes.json": "[]"
     }
   },
   "user_messages": [
-    "/record-outcome",
+    "/update-outcome",
     "CloudScale got back, phone screen Tuesday"
   ],
   "definition_of_done": [
-    {"check": "file_exists", "path": "data/outcomes.json"},
-    {"check": "json_valid", "path": "data/outcomes.json"},
-    {"check": "json_min_items", "path": "data/outcomes.json", "count": 1},
+    {"check": "file_exists", "path": "data/metrics/outcomes.json"},
+    {"check": "json_valid", "path": "data/metrics/outcomes.json"},
+    {"check": "json_min_items", "path": "data/metrics/outcomes.json", "count": 1},
     {"check": "agent_paused_for_input", "count": 1},
     {"check": "output_contains", "text": "interview"},
     {"check": "output_contains", "text": "CloudScale"}

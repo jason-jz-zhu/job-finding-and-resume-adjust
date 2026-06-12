@@ -6,6 +6,17 @@ user_invocable: true
 
 # Tailor Resume
 
+## Pre-Step: Load Diagnosis Context
+
+0. Check if `data/diagnostic.json` exists. If yes, load it and show:
+   ```
+   Diagnosis context: Your core problem is [X].
+   This tailoring will specifically address:
+   - Fix [N]: [description from diagnosis]
+   - Target category: [category] (diagnosis score: [X])
+   ```
+   The tailoring should PRIORITIZE fixes identified in the diagnosis, not just generic keyword matching.
+
 ## Step 0: JD Keyword Analysis (PAUSE)
 
 1. Read the job from `data/jobs.json` by job_id — get full description

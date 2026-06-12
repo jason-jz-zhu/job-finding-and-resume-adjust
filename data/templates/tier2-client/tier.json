@@ -1,0 +1,27 @@
+{
+  "client_id": "",
+  "current_tier": "career_readiness",
+  "tier_history": [
+    {
+      "tier": "career_readiness",
+      "purchased_at": "",
+      "product": "career_readiness_program",
+      "price_paid": 699,
+      "upgrade_credit": 0,
+      "full_price": 699,
+      "program_start": "",
+      "program_end": "",
+      "guarantee_deadline": ""
+    }
+  ],
+  "usage": {
+    "categories_created": 0,
+    "cover_letters_generated": 0,
+    "cover_letter_credits_remaining": 30,
+    "applications_tracked": 0,
+    "interviews_achieved": 0,
+    "mock_interviews_used": 0,
+    "mock_interviews_remaining": 2,
+    "checklist_items_completed": 0
+  }
+}

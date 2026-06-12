@@ -65,9 +65,23 @@ user_invocable: true
    }
    ```
 
-## Step 4: Show Updated Metrics
+## Step 4: Show Updated Metrics + Diagnosis Verification
 
-8. Compute and show:
+8. If `data/diagnostic.json` exists, compare to pre-diagnosis baseline:
+   ```
+   Diagnosis Verification
+   ━━━━━━━━━━━━━━━━━━━━━
+   Before diagnosis: [X] callbacks / [Y] applications = [Z]% callback rate
+   After diagnosis:  [A] callbacks / [B] applications = [C]% callback rate
+   Improvement: [N]x
+
+   Fix effectiveness:
+   - Fix 1 (rewrite summary): applied to 8, 3 callbacks (37%) ← WORKING
+   - Fix 2 (add keywords): applied to 7, 1 callback (14%) ← NEEDS REVISION
+   - Fix 3 (separate resume): not yet tested
+   ```
+
+9. Also show general metrics:
    ```
    Updated Metrics:
    - Overall callback rate: X% (Y interviews or screenings / Z submissions)
@@ -80,6 +94,8 @@ user_invocable: true
      - Lever API: X/Y (Z%)
      - LinkedIn: X/Y (Z%)
    ```
+
+10. Update `data/diagnostic.json` with post_diagnosis metrics.
 
 ## Step 5: Context-Specific Follow-up
 

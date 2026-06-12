@@ -18,6 +18,7 @@ Structured intake to set up a new job seeker's profile and strategy.
    - LinkedIn URL
    - GitHub URL (if technical)
    - Personal website/portfolio
+   - Product tier purchased (operator mode): `position_finder` (Tier 1) or `career_readiness` (Tier 2) — see `docs/product-tiers.md` for what each includes
 
 ## Step 2: Career Context (PAUSE)
 
@@ -93,17 +94,22 @@ Structured intake to set up a new job seeker's profile and strategy.
 12. Initialize `data/search_strategy.json` with operator's strategy notes
 13. Initialize empty `data/jobs.json`, `data/applications.json`, `data/resumes.json` if not exists
 14. Add base resume entry to `data/resumes.json`
+15. (Operator mode) Set up tier files in the client folder:
+    - Copy `data/templates/tier1-client/` (position_finder) or `data/templates/tier2-client/` (career_readiness) → `data/clients/{name}/tier.json` + `categories.json`
+    - Fill in: `client_id`, `purchased_at`, `product`, `price_paid`
+    - Tier 2 only: set `program_start` (today), `program_end` (+8 weeks), `guarantee.start_date` and `guarantee.deadline` (+60 days)
 
 ## Step 7: Verification (PAUSE)
 
-15. Show complete profile summary:
+16. Show complete profile summary:
     ```
     Client Profile Complete:
     - Name: [name]
+    - Tier: [Position Finder / Career Readiness] (operator mode)
     - Target: [titles] in [locations]
     - Strategy: [aggressive/moderate/conservative]
     - Salary: $[X]K
     - Resume: [filename] — [X] years, [Y] key skills
     - Operator notes: "[strategy notes]"
     ```
-16. Ask: "Everything look correct? Ready to start searching with /find-jobs?"
+17. Ask: "Everything look correct? Ready to start searching with /find-jobs?"

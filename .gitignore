@@ -17,6 +17,11 @@ data/jobs.json
 data/applications.json
 data/resumes.json
 data/search_strategy.json
+data/contacts.json
+data/hiring_signals.json
+data/network/
+data/diagnostic.json
+data/readiness.json
 data/metrics/
 data/exports/
 data/browser-profile/

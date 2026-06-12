@@ -37,6 +37,29 @@ user_invocable: true
    - Best performing company type: [startup/growth/enterprise]
    ```
 
+## Step 3.5: Diagnosis Progress (if diagnostic.json exists)
+
+Show diagnosis-linked view:
+```
+Diagnosis Progress
+━━━━━━━━━━━━━━━━━
+Core problem identified: [from diagnostic.json]
+Diagnosed on: [date]
+
+Before diagnosis: [X]% callback rate ([Y] apps)
+After diagnosis:  [Z]% callback rate ([W] apps)
+Improvement: [N]x
+
+Fix tracking:
+| # | Fix | Status | Apps Tested | Callbacks | Rate | Verdict |
+| 1 | Rewrite summary | Done | 8 | 3 | 37% | WORKING |
+| 2 | Add keywords | Done | 7 | 1 | 14% | NEEDS REVISION |
+| 3 | Separate resume | Pending | 0 | — | — | NOT TESTED |
+
+Next action: Fix 2 needs revision. Fix 3 needs testing.
+→ Run /diagnose to update assessment with new data
+```
+
 ## Step 4: Recommendations
 
 7. Generate actionable recommendations:

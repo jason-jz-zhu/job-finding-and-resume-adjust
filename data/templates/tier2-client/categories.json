@@ -1,0 +1,25 @@
+{
+  "client_id": "",
+  "tier": "career_readiness",
+  "categories": [],
+  "checklist": {
+    "items": [],
+    "completed_count": 0,
+    "total_count": 10
+  },
+  "guarantee": {
+    "eligible": true,
+    "start_date": "",
+    "deadline": "",
+    "interviews_achieved": 0,
+    "interviews_required": 3,
+    "conditions_met": {
+      "onboarding_complete": false,
+      "checklist_7_of_10": false,
+      "applications_25_plus": false,
+      "responsive_to_checkins": true,
+      "agreed_categories": true,
+      "work_authorized": true
+    }
+  }
+}

@@ -12,9 +12,10 @@ An AI-powered job application agent that searches for jobs, tailors your resume,
 4. [Commands Reference](#4-commands-reference)
 5. [The Full Workflow](#5-the-full-workflow)
 6. [How to Give Strategic Guidance](#6-how-to-give-strategic-guidance)
-7. [Tracking Results](#7-tracking-results)
-8. [Tips & Best Practices](#8-tips--best-practices)
-9. [Troubleshooting](#9-troubleshooting)
+7. [Warm Intro Setup](#7-warm-intro-setup)
+8. [Tracking Results](#8-tracking-results)
+9. [Tips & Best Practices](#9-tips--best-practices)
+10. [Troubleshooting](#10-troubleshooting)
 
 ---
 
@@ -93,8 +94,7 @@ search:
     - linkedin
     - indeed
     - glassdoor
-    - google
-    - zip_recruiter
+    # google and zip_recruiter are currently broken in jobspy — do not enable
   hours_old: 72                     # Only jobs posted within last 72 hours
   results_per_query: 30
   excluded_companies: []            # e.g., ["Amazon", "Meta"]
@@ -133,6 +133,16 @@ claude
 Read my candidate.yaml and confirm my profile looks correct
 ```
 
+### 2.6 Optional: Enable Warm Intro Ranking
+
+`/find-jobs` can rank opportunities higher when you already know someone at the company. To enable this without LinkedIn automation:
+
+1. Export your 1st-degree LinkedIn connections from LinkedIn's data export page.
+2. Save the CSV as `data/network/linkedin_connections.csv`.
+3. Optional: add known recruiters, hiring managers, or Apollo/People Data Labs exports to `data/contacts.json`.
+
+The agent uses these local files for matching. It does not log into LinkedIn, scrape profiles, or send messages automatically.
+
 ---
 
 ## 3. Your First Session
@@ -144,7 +154,21 @@ cd job-finding-and-resume-adjust
 claude
 ```
 
-### Step 1: Search for Jobs
+### Step 1: Diagnose (START HERE)
+
+Type:
+```
+/diagnose
+```
+
+Upload your resume and paste 2-3 target job descriptions. The agent will analyze 3 layers:
+- **Layer 1 (ATS)**: Are your keywords matching? What's missing?
+- **Layer 2 (Recruiter)**: Can a recruiter see your value in 11 seconds?
+- **Layer 3 (Positioning)**: Does your resume tell the right story for these roles?
+
+You'll get a diagnostic report with your core problem and a prioritized fix plan.
+
+### Step 2: Search for Jobs
 
 Type:
 ```
@@ -153,7 +177,11 @@ Type:
 
 The agent will:
 1. Show your current search settings
-2. **Ask you**: "Any targeting adjustments?"
+2. Ask which search depth you want:
+   - `Fast search`: jobs only
+   - `Opportunity search`: jobs + hiring signals + warm intro paths (default)
+   - `Deep search`: top jobs + likely hiring manager discovery when contact data is available
+3. **Ask you**: "Any targeting adjustments?"
 
    You can say things like:
    - `Go with current settings`
@@ -161,24 +189,25 @@ The agent will:
    - `Skip Amazon and Oracle, add "Tech Lead" as a title`
    - `Raise salary floor to $180K`
 
-3. Search across all configured job sites
-4. Remove duplicates, rank by relevance
-5. Show results grouped by company type, work model, and match quality
-6. **Ask you**: "Does this distribution match your strategy?"
+4. Search across all configured job sites
+5. Remove duplicates, rank by role fit and opportunity quality
+6. Match jobs against your local connection/contact data if available
+7. Show results grouped by company type, work model, match quality, and opportunity leverage
+8. **Ask you**: "Does this distribution match your strategy?"
 
    You can say:
    - `Looks good, let's go with the top 10`
    - `Drop all onsite roles, show me remote only`
    - `Focus on the startup roles`
 
-7. **Ask you**: "Which jobs to prepare applications for?"
+9. **Ask you**: "Which jobs to prepare applications for?"
 
    You can say:
    - `Top 5`
    - `Jobs 1, 3, 5, 8`
    - `All above score 75`
 
-### Step 2: Tailor Your Resume
+### Step 3: Tailor Your Resume
 
 For each job you selected, type:
 ```
@@ -209,7 +238,7 @@ The agent will:
 
 6. Generate a tailored DOCX resume and save it
 
-### Step 3: Apply
+### Step 4: Apply
 
 Type:
 ```
@@ -227,13 +256,13 @@ The agent will:
    - `Reach out to the hiring manager on LinkedIn first`
    - `Add my GitHub URL: github.com/myprofile`
 
-3. Submit the application:
-   - **Greenhouse/Lever**: Instant API submission (no browser needed)
-   - **LinkedIn/Indeed/Workday**: Opens a browser, fills the form, shows you a screenshot
-4. **For browser applications**: Shows filled form screenshot → asks "Ready to submit?"
+3. Prepare or submit the application:
+   - **Greenhouse/Lever**: Tries API submission when available; if it fails, use the package or browser fallback
+   - **LinkedIn/Indeed/Workday**: Opens a browser only if you choose browser mode, fills the form, and shows you a screenshot
+4. **For API/browser submissions**: Shows confirmation or filled form screenshot → asks "Ready to submit?"
 5. Records the application in your tracking data
 
-### Step 4: Track Results
+### Step 5: Track Results
 
 When you hear back from companies:
 ```
@@ -255,15 +284,37 @@ Check your dashboard anytime:
 
 ## 4. Commands Reference
 
+### Core Workflow
+
 | Command | What It Does | When to Use |
 |---------|-------------|-------------|
-| `/find-jobs` | Search for jobs, deduplicate, rank | Start of each session |
-| `/tailor-resume <job_id>` | Tailor resume for a specific job | After selecting jobs to pursue |
-| `/apply <job_id>` | Submit an application | After resume is tailored and approved |
-| `/job-status` | Show application dashboard + metrics | Anytime, to check progress |
-| `/update-outcome` | Record interview/offer/rejection | When you hear back from a company |
-| `/full-pipeline` | Run all steps end-to-end | When you want the complete workflow |
-| `/onboard-client` | Set up a new person's profile | When helping someone else (operator mode) |
+| `/find-jobs` | Search for jobs, deduplicate, rank by opportunity quality, and surface warm intro paths | Start of each session |
+| `/tailor-resume <job_id>` | JD analysis, Option A/B, expert-guided resume rewrite | After selecting jobs to pursue |
+| `/apply <job_id>` | Pre-apply briefing, submission guide, optional API/browser submission | After resume is tailored and approved |
+| `/full-pipeline` | Run all phases end-to-end with strategic checkpoints | When you want the complete workflow |
+
+### Assessment & Scoring
+
+| Command | What It Does | When to Use |
+|---------|-------------|-------------|
+| `/ats-score` | Check resume ATS compatibility vs a JD (0-100 score + gaps) | Before tailoring, to see where you stand |
+| `/assess-readiness` | Per-category readiness score with improvement plan | At the start, to diagnose and plan |
+
+### Tracking & Intelligence
+
+| Command | What It Does | When to Use |
+|---------|-------------|-------------|
+| `/job-status` | Application dashboard + outcome metrics + recommendations | Anytime, to check progress |
+| `/update-outcome` | Record interview/offer/rejection, compute callback rate | When you hear back from a company |
+| `/debrief` | Record interview notes, concerns, and next-round prep | After an interview |
+| `/daily-briefing` | Daily intelligence: new jobs, company signals, follow-up reminders | Daily, to stay on top of opportunities |
+
+### Operator Mode (for experts managing multiple clients)
+
+| Command | What It Does | When to Use |
+|---------|-------------|-------------|
+| `/onboard-client` | Structured intake for a new job seeker | When starting with a new client |
+| `/operator-dashboard` | Multi-client management, metrics, revenue tracking | Daily, to manage all clients |
 
 ### Natural Language Also Works
 
@@ -275,6 +326,9 @@ Tailor my resume for the Google job
 Apply to the top 3 jobs
 What's my application status?
 The Stripe interview went well, got to round 2
+What's my ATS score for this resume against the Datadog JD?
+How ready am I for growth-stage infrastructure roles?
+Show me today's briefing
 ```
 
 ---
@@ -366,7 +420,33 @@ The agent is autonomous — it does all the work. But it pauses at key moments f
 
 ---
 
-## 7. Tracking Results
+## 7. Warm Intro Setup
+
+Warm intro ranking is optional, but it makes `/find-jobs` much more useful. The agent can prioritize a slightly lower-fit job if you have a strong path into the company.
+
+### Recommended Data
+
+| File | Purpose |
+|------|---------|
+| `data/network/linkedin_connections.csv` | Your exported 1st-degree LinkedIn connections |
+| `data/contacts.json` | Known recruiters, hiring managers, referrals, or Apollo/PDL exports |
+| `data/hiring_signals.json` | Public hiring posts, repost notes, and company hiring signals |
+
+### What The Agent Does
+
+- Matches target companies against your local connection export
+- Prefers contacts in relevant engineering, product, data, recruiting, or leadership roles
+- Identifies likely referral paths and drafts a manual ask
+- Labels weak matches instead of pretending they are strong referrals
+
+### What The Agent Does Not Do
+
+- It does not log into LinkedIn to search people or posts
+- It does not scrape LinkedIn profiles
+- It does not send messages automatically
+- It does not create or recommend fake accounts
+
+## 8. Tracking Results
 
 ### Automatic Tracking
 
@@ -409,7 +489,7 @@ Outcome Metrics:
 - Callback rate: 28% (5 interviews / 18 submissions)
 - Avg days to response: 6 days
 - Best strategy: aggressive (35% callback vs 15% conservative)
-- Best platform: Greenhouse API (40% callback)
+- Best submission path: Greenhouse/Lever package or API-assisted flow (based on tracked outcomes)
 
 Recommendations:
 - 3 apps sent 7+ days ago with no response — consider follow-up
@@ -419,7 +499,7 @@ Recommendations:
 
 ---
 
-## 8. Tips & Best Practices
+## 9. Tips & Best Practices
 
 ### Resume Tailoring
 
@@ -436,7 +516,7 @@ Recommendations:
 
 ### Applying
 
-- **Greenhouse and Lever jobs are the easiest** — direct API submission, no browser, no CAPTCHA.
+- **Greenhouse and Lever jobs are usually easiest** — API submission may work, and if it does not, the package is still easy to submit manually.
 - **LinkedIn Easy Apply works** but can trigger CAPTCHAs. If you see one, solve it in the browser window and tell the agent to continue.
 - **Cover letters help.** The data shows 30-40% higher callback rates with custom cover letters. Let the agent write them.
 - **Don't mass-apply.** Stay under 15/day. Quality over quantity.
@@ -449,7 +529,7 @@ Recommendations:
 
 ---
 
-## 9. Troubleshooting
+## 10. Troubleshooting
 
 | Problem | Solution |
 |---------|----------|
@@ -460,7 +540,7 @@ Recommendations:
 | DOCX generation looks bad | Try: "Generate the resume as a simple formatted DOCX with standard fonts" |
 | Agent doesn't save to JSON | Say: "Save the results to data/jobs.json" — sometimes it needs a reminder |
 | Wrong field values in form | Say: "Change the phone to +1-555-1234" before submitting |
-| API submission fails (4xx) | The job may be closed or the URL format changed. Try browser method instead. |
+| API submission fails (4xx) | The employer may not expose public submission for that posting, the job may be closed, or the URL format changed. Use the manual package or browser method instead. |
 | Agent skips a pause point | Say: "Wait — I want to review the JD analysis before you tailor" |
 | JSON file corrupted | Reset it: `echo '[]' > data/jobs.json` (or applications.json, etc.) |
 

@@ -1,34 +1,65 @@
 # JobAgent
 
-**AI agent that finds jobs, tailors your resume, and prepares everything you need to apply — in 3 minutes per application.**
+**Find out why you're not getting interviews. Fix it. Prove it worked.**
 
-Not a spray-and-pray bot. Not a $4/hr virtual assistant. An AI agent guided by a human career expert who knows what hiring managers actually look for.
+Not another resume tool. A career diagnostic system that tells you exactly what's wrong, fixes it with AI + expert guidance, and uses real outcome data to verify the fix worked.
 
 ---
 
 ## The Problem
 
-You're spending 30-60 minutes per job application. Customizing your resume, writing cover letters, filling out forms, researching companies. And getting a 2-3% interview rate.
+You applied to 50 jobs and got 2 callbacks. You don't know why.
 
-Auto-apply bots make it worse — they blast 1,000 generic applications and get you blacklisted. The average LazyApply user gets a 2.1/5 satisfaction rating.
+Is it your resume keywords? Your career narrative? Your target roles? The companies you're picking? You have no idea — and no tool tells you. They just say "your ATS score is 65, add more keywords." That's treating the symptom, not the disease.
+
+**The real problem: 98% of resumes never reach a human.** Not because they're bad — because they tell the wrong story to the wrong audience.
 
 ## The Solution
 
-JobAgent generates a complete **Application Package** for each job — a ready-to-submit bundle you can use in 3 minutes:
+JobAgent is a **career diagnostic system**. Three steps:
 
+**1. Diagnose** — Find out exactly what's wrong
 ```
-google_sre_package/
-  tailored_resume.pdf        Your resume rewritten for THIS specific job
-  cover_letter.txt           Custom cover letter, not a template
-  answers.json               Pre-written answers to screening questions
-  interview_prep.md          What to expect if you get a callback
-  company_playbook.md        Company intel, hiring manager insights
-  submission_guide.md        Step-by-step: open URL, paste here, click there
+/diagnose
+
+Career Diagnostic Report
+━━━━━━━━━━━━━━━━━━━━━━━
+
+YOUR CORE PROBLEM: You're telling the wrong story.
+
+Your resume says: "big company infrastructure manager"
+But you're applying to: "growth-stage platform builder" roles
+These need completely different narratives.
+
+Layer 1 (ATS): Score 62/100 — missing 5 critical keywords
+Layer 2 (Recruiter): Only 3 of 12 bullets show quantified impact
+Layer 3 (Positioning): Your narrative fits BigTech (78) but not Startups (45)
+
+FIX THESE 3 THINGS → estimated callback rate: 5% → 25-35%
 ```
 
-Open the job posting. Follow the guide. Copy, paste, submit. Done.
+**2. Fix** — Targeted treatment, not generic "improvement"
+```
+Fix 1: Rewrite summary from "manager" to "platform builder who ships"
+Fix 2: Add "observability" + "cost optimization" (you have this experience, just not the words)
+Fix 3: Create a separate resume for startup category
 
-No browser automation. No bot detection risk. No account bans.
+→ Generate complete Application Package per company:
+  tailored_resume.pdf + cover_letter.txt + answers.json + submission_guide.md
+```
+
+**3. Verify** — Did the fix actually work?
+```
+Applied to 15 jobs with new resume → 5 callbacks (33%)
+Before diagnosis: 2/50 callbacks (4%)
+After diagnosis: 5/15 callbacks (33%) ← 8x improvement
+
+Growth-stage category: 37% callback ← strategy working
+BigTech category: 14% callback ← needs adjustment
+→ Next iteration: adjust BigTech narrative
+```
+
+Default mode is Application Package mode: the agent prepares the materials and you submit them manually. Browser automation is optional and carries platform-account risk.
 
 ## Results
 
@@ -37,7 +68,7 @@ No browser automation. No bot detection risk. No account bans.
 | Manual applications | 5-8% | 30-60 min | None |
 | Auto-apply bots (LazyApply, etc.) | 2-6% | 1 min | HIGH (bans) |
 | Human VA service (Scale.jobs) | 25-47% | 10 min | Low |
-| **JobAgent (AI + Expert)** | **30-60%** | **3 min** | **None** |
+| **JobAgent (AI + Expert)** | **Target: 25-60%** | **3 min to submit once package is ready** | **None in package mode; optional browser mode has platform risk** |
 
 Why higher callback rates? Because every application is individually tailored — resume rewritten for the specific JD, cover letter addressing what the company actually cares about, answers crafted for their screening questions.
 
@@ -105,13 +136,16 @@ They charge $2,000-10,000. We deliver comparable quality at $15-25 per applicati
 
 | Command | What It Does |
 |---------|-------------|
-| `/find-jobs` | Search LinkedIn, Indeed, Glassdoor. Deduplicate. Rank. Strategic grouping. |
-| `/tailor-resume` | JD keyword analysis. Gap identification. Option A vs B. Expert-guided rewrite. |
-| `/prepare-application` | Generate complete Application Package (resume, cover letter, answers, guide). |
-| `/apply` | Optional: browser automation with anti-detection for LinkedIn/Indeed. |
-| `/mock-interview` | Claude plays the interviewer. Practice with role-specific questions. |
+| `/diagnose` | Find out why applications are not converting. 3-layer ATS, recruiter, and positioning analysis. |
+| `/find-jobs` | Search jobs, deduplicate, rank by opportunity quality, and surface warm intro paths. |
+| `/tailor-resume` | JD keyword analysis. Gap identification. Option A vs B. Generate the tailored resume package. |
+| `/apply` | Pre-apply briefing, submission guide, and optional API/browser submission with explicit approval. |
+| `/ats-score` | Score a resume against a JD and identify keyword/skills gaps. |
+| `/assess-readiness` | Score category readiness and produce a focused improvement plan. |
 | `/job-status` | Dashboard: applications, callbacks, metrics, strategy effectiveness. |
 | `/update-outcome` | Track results. Build outcome data. Improve future strategies. |
+| `/debrief` | Capture interview feedback, concerns, and next-round prep. |
+| `/daily-briefing` | New job intelligence, follow-up reminders, and strategy flags. |
 | `/full-pipeline` | Run everything end-to-end with strategic checkpoints. |
 | `/operator-dashboard` | Multi-client management for career service operators. |
 | `/onboard-client` | Structured intake for new clients. |
@@ -130,7 +164,8 @@ pip install -e ".[dev]"
 npx playwright install chromium
 
 # Configure your profile
-cp data/clients/.template data/config/  # or edit data/config/candidate.yaml directly
+cp data/clients/.template/candidate.yaml data/config/candidate.yaml
+# then edit data/config/candidate.yaml
 
 # Start
 claude
@@ -187,7 +222,7 @@ Claude Code (The Brain)
   │
   ├── MCP: jobspy         → Scrapes LinkedIn, Indeed, Glassdoor
   ├── MCP: api-submitter  → Submits to Greenhouse/Lever APIs
-  ├── MCP: playwright     → Browser automation (optional, with stealth)
+  ├── MCP: playwright     → Browser automation (optional, higher risk)
   └── Persistence         → JSON files (jobs, applications, outcomes)
 ```
 
@@ -206,10 +241,10 @@ Every application generates a tracked data point:
   → {outcome, days_to_response, interview_type, salary_offered}
 ```
 
-After 500+ tracked applications, we know things nobody else knows:
-- "Google SRE rejects 90% of resumes without 'incident management' in top 3 bullets"
-- "Aggressive tailoring gets 45% callbacks at startups vs 15% at enterprise"
-- "Applications with cover letters get 55% more callbacks"
+After 500+ tracked applications, the dataset can answer questions most tools cannot:
+- "Do SRE roles respond better when incident management appears in the top resume section?"
+- "Does aggressive tailoring outperform conservative tailoring for startups?"
+- "Do cover letters improve callbacks for this category, or just add time?"
 
 This data improves everyone's results and gets more valuable over time.
 
@@ -228,11 +263,11 @@ This data improves everyone's results and gets more valuable over time.
 
 ## Project Status
 
-- Core agent: Built and tested (33 tests passing)
-- Skills: 10 slash commands implemented
-- MCP servers: jobspy + api-submitter + playwright configured
+- Core agent: Built with schema and unit tests passing (33 tests)
+- Skills: 13 slash commands documented in `.claude/skills/`
+- MCP servers: api-submitter tested; jobspy + playwright configured and pending real end-to-end validation
 - Operator dashboard: Skill-based (CLI), web version planned
-- Outcome tracking: Schema defined, accumulating data
+- Outcome tracking: Schema defined; real outcome collection is the next validation milestone
 
 See [Implementation Plan](docs/implementation-plan.md) for the detailed roadmap.
 

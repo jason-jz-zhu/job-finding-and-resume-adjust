@@ -28,17 +28,17 @@
 
 **Solution**: JobAgent is an AI Career Intelligence Platform that combines three things no competitor has together:
 
-1. **AI-powered Application Packages** — For each job, the agent generates a complete ready-to-submit package: tailored resume, cover letter, pre-written answers, and a step-by-step submission guide. The user submits in 3 minutes without any automation risk.
+1. **AI-powered Application Packages** — For each job, the agent generates a complete ready-to-submit package: tailored resume, cover letter, pre-written answers, and a step-by-step submission guide. The user submits manually in about 3 minutes, avoiding automation risk in the default workflow.
 2. **Domain Expert Guidance** — A human expert (senior hiring manager, industry specialist) provides strategic direction at key moments: which roles to target, what to emphasize, when to skip, how to position.
 3. **Outcome Data Intelligence** — Every application is tracked from submission to result. Over time, this becomes proprietary data: "what resume strategy gets callbacks at which companies." This is our Bloomberg data.
 
-**Business Model**: Open source the tools (attract users), sell expert services per-application ($15-25/package) or per-month ($500-1,500 with expert guidance), enable other domain experts to use our platform to serve their own clients (Shopify for career services).
+**Business Model**: Open source the tools (attract users), sell expert services starting at $19 per application. Category bundles from $49. Full search packages from $149. Enable other domain experts to use our platform to serve their own clients (Shopify for career services).
 
 **Key Metrics**:
 - AI-tailored resumes: **37% higher interview rate** vs. generic
-- Expert + AI: **30-60% projected callback rate** vs. 2-6% for bots
+- Expert + AI: **30-60% target callback range to validate** vs. 2-6% for bots
 - Total custom code: **~150 lines** (everything else is Claude + MCP ecosystem)
-- Cost per application package: **~$1-2** (Claude API). Sell for **$15-25**. **90%+ gross margin**.
+- Cost per application package: **~$2-4** (Claude API + expert). Sell from **$19/app**. **85%+ gross margin**.
 
 ---
 
@@ -158,72 +158,200 @@ Nobody combines expert knowledge + AI tools at an accessible price. That's our g
 
 ---
 
-## 4. Our Product: The Application Package
+## 4. Our Product: Two Tiers + Category System
 
-### 4.1 The Core Innovation: "Application Package" Mode
+### 4.1 The Category Insight
 
-Instead of risky browser automation or expensive human form-filling, we generate a complete **ready-to-submit package** for each job:
+Companies hiring for similar roles at similar stages want to see the **same story** on your resume. Google SRE, Datadog Platform, and Stripe Infrastructure all care about distributed systems, reliability, and scale. Writing a unique resume for each wastes time when 80% of the content is identical.
+
+**Solution**: One resume per **company category**. Cover letters are per-company.
+
+| Within a Category (shared) | Per Company (unique) |
+|---------------------------|---------------------|
+| Resume narrative arc | Cover letter ("why this company") |
+| Professional summary | 2-3 bullet tweaks (company tech stack) |
+| Skills ordering + emphasis | Submission guide (Greenhouse vs LinkedIn) |
+| Keyword strategy | Screening answers |
+| Career positioning | Company intelligence |
+
+**8 Natural Categories** (for engineering leadership):
+
+| Cat | Name | Example Companies | Key Positioning |
+|-----|------|-------------------|-----------------|
+| A | BigTech Infrastructure IC | Google SRE, Meta Prod Eng, Amazon Systems | Planet-scale reliability expert |
+| B | BigTech Engineering Leadership | Google EM, Meta EM, Amazon SDM | Org builder inside large companies |
+| C | Growth-Stage SaaS Infrastructure | Datadog, Stripe, Cloudflare, HashiCorp | Platform builder who ships in ambiguity |
+| D | Growth-Stage Product Leadership | Notion, Figma, Ramp, Brex | Ships user-facing product fast |
+| E | Fintech / Regulated Industry | Stripe, Robinhood, Goldman, JPMorgan | Trustworthy systems where failure costs money |
+| F | Data / ML / AI Platform | Databricks, Snowflake, Scale AI, OpenAI | Infrastructure that makes ML possible |
+| G | Startup / Early-Stage | Any Series A-B startup | Hands-on builder, wears many hats |
+| H | VP / Executive Level | Any VP Eng / CTO hire | Connects engineering to business outcomes |
+
+A typical job seeker targets **2-4 categories**. This cuts resume cost by ~60% and expert time by ~75% vs per-company resumes.
+
+### 4.2 Tier 1: "Position Finder" (AI + Light Expert Review)
+
+For people who know what they want. AI does the heavy lifting. Expert provides direction and quick review. One-time delivery, no ongoing program.
+
+**"We prepare the ammo. You fight the battle."**
+
+**What's included:**
+
+| Component | Detail |
+|-----------|--------|
+| Job Discovery | AI search across 5+ boards, dedup, rank, category grouping |
+| Readiness Score | Lite (AI) + expert quick review and directional advice |
+| Category Resume | AI-tailored per category + **expert reviews and gives adjustment notes** |
+| Cover Letters | Per-company, AI-generated + **expert spot-checks top 3** |
+| Screening Answers | Pre-written answers to common questions |
+| Submission Guide | Step-by-step per company ATS |
+| Expert Time | **1-2 hours total**: direction on categories, resume quick review, top cover letter check |
+
+**File structure:**
+```
+categories/growth-saas-infrastructure/
+├── category_resume.pdf              ← ONE resume for this entire category
+├── category_resume.docx
+└── companies/
+    ├── datadog/
+    │   ├── cover_letter.txt         ← Datadog-specific
+    │   ├── answers.json
+    │   └── submission_guide.md
+    ├── stripe/
+    │   └── ...
+    └── cloudflare/
+        └── ...
+```
+
+**Pricing:**
+
+| Product | Price | Includes |
+|---------|-------|---------|
+| Single Application (trial) | $19 | 1 category resume + 1 cover letter + answers + guide |
+| Category Bundle | $49 | 1 category resume + 5 cover letters + expert quick review |
+| Search + 2 Categories | $149 | Job search + 2 resumes + 10 cover letters + expert review |
+| Search + 3 Categories | $199 | Job search + 3 resumes + 15 cover letters + expert review |
+| Extra Cover Letter | $9 | 1 additional company cover letter |
+
+### 4.3 Tier 2: "Career Readiness Program" (Full Expert Coaching + Guarantee)
+
+For people who need strategic transformation. Expert coaches the entire 8-week journey. Structured milestones. Money-back guarantee.
+
+**"We are your coach. From diagnosis to offer, we fight the battle with you."**
+
+**Everything in Tier 1, PLUS:**
+
+| Component | Detail |
+|-----------|--------|
+| Full Readiness Assessment | Expert deep-reviewed per-category scores + written narrative |
+| 10-Item Improvement Checklist | Personalized, prioritized, with detailed next steps per item |
+| Expert Resume Positioning | Deep narrative reframing (not keywords — your career story) |
+| Expert Strategic Guidance | Category selection, company intel, application priority, weekly adjustments |
+| 5 STAR Stories | Written + polished for behavioral interviews |
+| 2 Mock Interviews | Expert plays hiring manager for target category |
+| Salary Research | Market data per company + negotiation playbook + equity analysis |
+| 30+ Applications Tracked | Managed tracking with weekly status reports |
+| Follow-up Templates | 1-week, 2-week, 3-week follow-up emails |
+| Expert Time | **8-12 hours over 8 weeks** (vs 1-2 hours in Tier 1) |
+| **Guarantee** | **3 interviews in 60 days or full refund** |
+
+**The 8-Week Program Structure:**
 
 ```
-packages/google_sre_2026-03-28/
-├── tailored_resume.pdf            ← Customized for this specific JD
-├── cover_letter.txt               ← Written by Claude + expert guidance
-├── answers.json                   ← Pre-written answers to all common questions
-│   - "Why this company?"          → Customized answer
-│   - "Salary expectation"         → $250K
-│   - "Work authorization"         → US Authorized
-│   - "Greatest strength"          → Tailored STAR answer
-│   - "Why are you leaving?"       → Prepared response
-├── interview_prep.md              ← Key talking points if you get a callback
-│   - Company background
-│   - Role-specific questions to expect
-│   - Your best-fit experiences to highlight
-└── submission_guide.md            ← Step-by-step with field mapping
-    - Step 1: Open [URL]
-    - Step 2: First Name → "Jiazhen"
-    - Step 3: Upload tailored_resume.pdf
-    - Step 4: Cover letter → paste from cover_letter.txt
-    - ...
+Week 1: Assessment + Foundation
+  - Full Readiness Score (per category, expert-reviewed)
+  - Expert narrative: "Your score is 52. Here's exactly why and what to fix."
+  - 10-item checklist created, prioritized by impact
+  - Begin items 1-3 (resume rewrite + ATS optimization)
+
+Week 2: Materials Preparation
+  - Category resumes finalized (expert positioned + reviewed)
+  - 10+ cover letters generated (expert reviews top picks)
+  - STAR stories drafted (5 stories covering key behavioral themes)
+  - Checklist items 4-6
+
+Week 3: Interview Readiness
+  - Mock interview #1 (expert plays hiring manager, gives feedback)
+  - STAR stories polished based on mock feedback
+  - Salary research completed (market bands + negotiation script)
+  - Checklist items 7-10
+
+Week 4-6: Application Sprint
+  - 25+ applications submitted and tracked
+  - Weekly status reports: pending, callbacks, rejections, strategy adjustments
+  - Expert adjusts strategy based on real callback data
+  - Follow-up emails sent for non-responsive applications
+
+Week 7-8: Results + Optimization
+  - Outcome analysis: which strategies working, which not
+  - Mock interview #2 (if callbacks received)
+  - Negotiation coaching (if offers coming)
+  - Guarantee check: 3 interviews achieved?
+  - Final report: what worked, what to continue, career roadmap
 ```
 
-**User submits in 3 minutes**: Open the link, follow the guide, copy-paste, done.
+**Price: $699** (one-time, 8-week program)
 
-### 4.2 Why This Beats Every Alternative
+**Upgrade path**: Full Tier 1 credit toward Tier 2. Paid $149 for Tier 1? Upgrade costs $550.
 
-| Approach | Risk | Time/app | Quality |
-|----------|------|----------|---------|
-| Browser automation (LazyApply) | HIGH (bans, CAPTCHAs) | 1 min | Low (form errors) |
-| Human VA fills forms (Scale.jobs) | Low | 10 min ($4/hr VA) | Medium (no expertise) |
-| User fills from scratch | None | 30-60 min | Varies |
-| **Our Application Package** | **None** | **3 min** | **High (expert + AI)** |
+### 4.4 The Readiness Score
 
-**The IKEA model**: AI does all the design and engineering. User does the final assembly.
+**Per-category, not per-person.** "You are 81% ready for Growth SaaS roles but only 55% for FAANG" is actionable. A single global score is not.
 
-### 4.3 What's in Each Package
+| Score Range | Meaning | Action |
+|-------------|---------|--------|
+| 85-100 | Strong fit | Apply confidently. Minor tweaks. |
+| 70-84 | Good fit with gaps | Resume tailoring + targeted prep |
+| 55-69 | Moderate fit | Significant positioning work needed |
+| Below 55 | Weak fit | Consider different category or longer-term plan |
 
-**Resume**: Not just keyword-optimized — semantically reframed for the specific role. Claude rewrites bullets to emphasize what this JD actually cares about, reorders skills, adjusts the summary narrative. An expert reviews the strategy: "For this company, lead with cost optimization, not scale."
+**Lite Score (Tier 1)**: Automated — keyword match, experience alignment, skills coverage. Free version scores 1 category.
 
-**Cover Letter**: Custom-written for this company and role. Not a template with [COMPANY_NAME] replaced. References specific things from the JD and connects them to the candidate's experience.
+**Full Score (Tier 2)**: Expert-reviewed — adds narrative strength + market competitiveness. Expert writes actionable notes: "Your resume reads like a big-company manager. Needs to read like a platform builder."
 
-**Pre-Written Answers**: Every screening question that might appear — work authorization, salary, start date, "why this role", "why leaving current job", "biggest achievement". Ready to paste.
+### 4.5 The Guarantee (Tier 2 Only)
 
-**Interview Prep**: If you get a callback, you're already prepared. Key talking points, likely questions, and which of your experiences maps best to what they're looking for.
+**"Complete the program, reach 80+ score, submit 25+ applications → get 3 interviews in 60 days, or full refund."**
 
-**Submission Guide**: Field-by-field instructions so the user never has to figure out which box goes where.
+**Why this is financially safe:**
 
-### 4.4 Full Feature Set
+| Refund Rate | Revenue (20 clients) | After Refunds | Still Profitable? |
+|-------------|---------------------|--------------|-------------------|
+| 5% (expected) | $13,980 | $13,281 | Yes (95%) |
+| 12% | $13,980 | $12,141 | Yes (87%) |
+| 25% (bad market) | $13,980 | $10,485 | Yes (75%) |
+| 40% (disaster) | $13,980 | $8,388 | Yes (60%) |
 
-| Feature | Command | Description |
-|---------|---------|------------|
-| Job Search | `/find-jobs` | Scrape 5+ boards, deduplicate, rank, strategic grouping |
-| Resume Tailoring | `/tailor-resume <job_id>` | JD analysis, Option A/B, expert-guided rewrite |
-| Application Package | `/prepare-application <job_id>` | Generate complete submission-ready package |
-| Auto-Apply (optional) | `/apply <job_id>` | Browser automation with stealth + human approval |
-| Mock Interview | `/mock-interview <job_id>` | Claude plays interviewer, practices with you |
-| Status Tracking | `/job-status` | Dashboard + outcome metrics + recommendations |
-| Outcome Update | `/update-outcome` | Track callbacks, compute strategy effectiveness |
-| Full Pipeline | `/full-pipeline` | Strategy session → Search → Tailor → Package → Apply |
-| Client Onboarding | `/onboard-client` | Structured intake for new job seekers |
+**Why refund rate stays low**: To qualify, you must complete 7/10 checklist items + submit 25+ applications. Someone who does 20-30 hours of focused prep with AI-optimized materials almost certainly gets 3+ interviews. Gaming the system requires more effort than succeeding.
+
+### 4.6 Conversion Funnel
+
+```
+Free Lite Score (upload resume + 1 JD, get score + gaps)
+  → "You're at 58%. Want to improve?"
+    → Tier 1: Position Finder ($49-199, self-serve AI packages)
+      → After 2-4 weeks of DIY, low callbacks...
+        → "Tier 2 clients average 81% score and 3x more callbacks"
+          → Tier 2: Career Readiness Program ($699, full credit from Tier 1)
+```
+
+### 4.7 Full Feature Set
+
+| Feature | Command | Tier 1 | Tier 2 |
+|---------|---------|--------|--------|
+| Job Search | `/find-jobs` | AI + expert direction | AI + expert curation |
+| Readiness Score | `/assess-readiness` | Lite (AI + expert quick review) | Full (expert deep review + narrative) |
+| Resume Tailoring | `/tailor-resume` | AI + expert review notes | Expert deep positioning + rewrite |
+| Application Package | `/tailor-resume` + `/apply` | AI + expert spot-check | Expert-reviewed every piece |
+| Improvement Checklist | Planned workflow | No | Yes (10 items with detailed next steps) |
+| Mock Interview | Planned workflow | No | 2 sessions (expert as HM) |
+| Submission Support | `/apply` | Self-serve package/API/browser flow | Managed package/API/browser flow |
+| Status Tracking | `/job-status` | Self-serve | Weekly reports + strategy adjustments |
+| Outcome Update | `/update-outcome` | Self-serve | Expert analysis + course correction |
+| Full Pipeline | `/full-pipeline` | AI + light expert | Expert-guided 8-week program |
+| Operator Dashboard | `/operator-dashboard` | N/A | Multi-client management |
+| Expert Time | | 1-2 hours (one-time) | 8-12 hours (8 weeks) |
+| Guarantee | | No | 3 interviews/60 days or refund |
 
 ---
 
@@ -374,7 +502,7 @@ Every application generates a data point:
 |---------|---------|-------|
 | **Company-specific strategy** | "Google SRE rejects 90% of resumes without 'incident management' in top 3 bullets" | Dramatically improves callback rate |
 | **Keyword effectiveness** | "'Cost optimization' is the #1 keyword that drives callbacks for engineering manager roles" | Informs tailoring strategy |
-| **Platform effectiveness** | "Greenhouse API submissions get 40% more callbacks than LinkedIn Easy Apply" | Informs where to apply |
+| **Submission path effectiveness** | "Greenhouse/Lever package or API-assisted flow gets more callbacks than LinkedIn Easy Apply" | Informs where to apply |
 | **Strategy effectiveness** | "Aggressive tailoring: 45% callback. Conservative: 15%. For startups only — enterprise is reversed." | Data-driven strategy |
 | **Timing patterns** | "Applications submitted Monday-Wednesday get 2x faster responses than Thursday-Friday" | Informs timing |
 | **Salary intelligence** | "Candidates who list $250K get offers. $300K gets ghosted for this role level." | Informs expectations |
@@ -413,25 +541,59 @@ Bloomberg's moat isn't the terminal software — it's the data network. Our moat
 
 WordPress is free. Automattic (the company behind it) is worth $7.5B. Red Hat gave away Linux and sold for $34B. The code is not the product.
 
-| Free (Open Source) | Paid |
-|-------------------|------|
-| Agent tools (job search, ranking, dedup) | Application Package service ($15-25/app) |
-| Resume ATS scoring | Outcome Data insights ("what works at Company X") |
-| JSON data tracking | Expert strategic guidance ($500-1,500/mo) |
-| CLAUDE.md + all Skills | Operator Dashboard (multi-client management) |
-| Self-serve tailoring | Company Playbooks ($49 each) |
-| | Mock Interview prep ($25/session) |
+### 7.1a Complete Product Line — Services × Features
 
-**Free tools = marketing funnel. Paid services = the business.**
+| Product | Type | Price | What User Gets | App Features Used |
+|---------|------|-------|---------------|-------------------|
+| **Free Score** | Free | $0 | ATS score for 1 resume + 1 JD. Top 3 gaps. | `/ats-score` |
+| **Daily Intelligence** | Monthly sub | $19/mo | Daily briefing: new jobs, layoff/hiring alerts, referral opportunities, follow-up reminders, market trends | `/daily-briefing`, RSS/API feeds, outcome data analytics |
+| **Tier 1: Position Finder** | One-time | $19-199 | Category resume(s) + cover letters + screening answers + submission guides + lite readiness score + expert quick review | `/find-jobs`, `/tailor-resume`, `/apply`, `/assess-readiness` (lite), `/ats-score` |
+| **Tier 2: Career Readiness** | One-time | $699 | Everything in Tier 1 + full expert assessment + 10-item checklist + STAR stories + mock interviews + salary research + 30+ tracked apps + weekly reports + guarantee | All Tier 1 features + planned checklist and mock-interview workflows, `/update-outcome`, `/job-status` (managed), expert prompt system |
+| **Operator Platform** | Monthly sub | $99/mo | Multi-client management + outcome data insights + marketplace listing + billing tools | `/operator-dashboard`, `/onboard-client`, batch operations, revenue tracking |
+
+### 7.1b How We Collect Outcome Data (When Client Self-Submits)
+
+Clients use our packages to apply, but they submit themselves. We collect results through:
+
+| Method | How | Expected Response Rate |
+|--------|-----|----------------------|
+| **5-day auto check-in** | "You applied to Google 5 days ago. Any callbacks?" | Passive reminder |
+| **Credit incentive** | Report outcome → get 1 free cover letter credit | 70%+ report rate |
+| **Weekly digest** | "You have 5 pending apps this week. Updates?" | Batch collection |
+| **Tier 2 managed** | Expert tracks all outcomes directly with client | 100% report rate |
+| **`/update-outcome`** | One command: "Google got back, phone screen Tuesday" | Low friction |
+
+We don't need 100% reporting. 50%+ gives enough data for meaningful analytics.
+
+### 7.1c Expert Prompt System
+
+The app prompts the expert only when human judgment is needed. AI handles 95%, expert handles the critical 5%:
+
+| AI Detects | Prompts Expert With |
+|-----------|-------------------|
+| New 90%+ match job at target company | "Worth prioritizing? Custom cover letter?" |
+| Company in target list just had layoffs | "Remove from list, keep (backfill opportunity), or wait 3 months?" |
+| Client's ex-colleague joined target company | "Write intro email? Do you know this person?" |
+| Application pending 7+ days | "Follow up? What's this company's typical response time?" |
+| Callback rate below 20% after 15 apps | "Strategy adjustment needed? Switch category? Change keywords?" |
+| Client received interview invitation | "What's this company's interview style? Add mock session?" |
+| Client received offer | "Package fair? What to negotiate? What can this company flex on?" |
+
+Expert responds in 30 seconds - 2 minutes per prompt. 5-10 prompts per day across all clients.
+
+**Free tools = marketing funnel. Daily Intelligence = retention layer. Tier 1 = entry product. Tier 2 = the real business.**
 
 ### 7.2 Conversion Funnel
 
 ```
 GitHub / Reddit / HN discovery
-  → Try free tools (self-serve)
-    → "This is great but I want better results"
-      → Buy Application Packages ($15-25 per app)
-        → "I want expert guidance"
+  → Free ATS Score (upload resume + 1 JD, get score)
+    → "You're at 58%. Want daily job alerts?"
+      → Daily Intelligence ($19/mo, ongoing value)
+        → See a great opportunity → Tier 1 ($49-199, category packages)
+          → Need expert help → Tier 2 ($699, 8-week program)
+            → Got the job → keep Daily Intelligence (career monitoring)
+              → 1 year later, ready to move → already on platform
           → Monthly expert service ($500-1,500/mo)
             → Some power users become Operators
               → They serve their own clients using our platform
@@ -463,11 +625,21 @@ GitHub / Reddit / HN discovery
 |---------|-------|--------------|-------------------|
 | LazyApply | $0.10-0.30/app | 2-6% | $2-15 |
 | Scale.jobs | $0.40-1.10/app | 25-47% | $0.85-4.40 |
-| **Our Package (self-serve)** | **$15-25/app** | **30-40%** | **$38-83** |
-| **Our Package + Expert** | **$25-50/app equiv** | **40-60%** | **$42-125** |
-| FindMyProfession | $100-200/app equiv | 30-50% | $200-667 |
+| **Tier 1 (AI self-serve)** | **$19-199 (from $19/app)** | **20-30%** | **~$10-100** |
+| **Tier 2 (Expert + Guarantee)** | **$699 program** | **Target: 30-60%** | **~$35-70** |
+| FindMyProfession | $2,000-4,500/mo | 30-50% | $200-667 |
 
-We're priced between Scale.jobs (cheap but generic) and FindMyProfession (expensive but expert). The quality gap vs. cheap services justifies the price: fewer applications needed to get interviews.
+Tier 1 is accessible entry. Tier 2 delivers expert quality at 1/3 the price of FindMyProfession — with a guarantee they don't offer.
+
+### 7.5 Tier 2 Unit Economics
+
+At $699 with 8-12 hours of expert time:
+- AI cost (resumes, cover letters, STAR stories, interview prep): ~$25-30
+- Expert time: 8-12 hours over 8 weeks
+- Phase 1 (founder time = "free"): ~$30 cost → $669 profit (96% margin)
+- Phase 2 (paid operators at $75/hr): ~$630-930 cost → thin margins
+- Solution: As tooling improves, expert time drops from 12 to 6 hours → $450 + $30 = $480 cost → $219 profit (31% margin)
+- At scale: raise price to $899 for premium service OR reduce expert time through better templates and automation
 
 ---
 
@@ -503,7 +675,7 @@ Platform (Us)
 - Pipeline view: which clients are at which stage
 
 **AI Productivity Tools**:
-- All agent skills (/find-jobs, /tailor-resume, /prepare-application, etc.)
+- All agent skills (/find-jobs, /tailor-resume, /apply, /update-outcome, etc.)
 - Application Package generation (3x faster than manual)
 - Cover letter + answer generation
 
@@ -608,6 +780,80 @@ Beyond job search: annual resume refresh, salary benchmarking, promotion readine
 **10. Job Market Intelligence API**
 Aggregate job search data into a dashboard or API: which companies are hiring, salary ranges by role/geography, hiring velocity trends. Sell to recruiters, staffing agencies, workforce development orgs. This becomes viable after 12+ months of data accumulation.
 
+### 9.3 Must-Build Features (from Competitive Gap Analysis)
+
+These features were identified by analyzing AIApply and other competitors. They address gaps no competitor fills.
+
+**11. Free ATS Checker as Lead Magnet (Month 1)**
+
+A zero-friction, public-facing web tool:
+- Drag-and-drop resume upload + paste JD
+- Instant ATS score (0-100) + top 3 gaps + quick fixes
+- No login required, no signup wall
+- CTA: "Score too low? Let us fix it → $19 trial"
+
+Why: AIApply's free ATS checker is their #1 traffic driver despite their product being mediocre. A better free tool with our diagnostic depth would out-compete them on their own turf. This is the top-of-funnel that feeds everything else.
+
+**12. Chrome Extension — "Score Any Job in 1 Click" (Month 3)**
+
+Browser extension that works on any job listing page (LinkedIn, Indeed, Greenhouse, etc.):
+- One click → scores your saved resume against this JD
+- Shows: ATS match %, missing keywords, category fit
+- "Generate Application Package" button → sends to JobAgent
+- Passive distribution through Chrome Web Store
+
+Why: AIApply has ~10K Chrome users. A better extension with our diagnostic+category system would be a strong distribution channel. Users discover us while browsing jobs, not by searching for career tools.
+
+**13. Outcome Benchmarking — "How Do You Compare?" (Month 6+)**
+
+After accumulating 500+ tracked outcomes:
+- "Candidates with your profile in Growth SaaS category average 28% callback rate. You're at 35% — above average."
+- "Senior EMs targeting BigTech get their first interview in 12 days on average. You're at day 8."
+- Company-specific benchmarks: "Google SRE has a 12% callback rate for cold applications, but 45% for referrals."
+
+Why: Nobody has this data. It becomes the moat. AIApply tracks nothing. Teal tracks nothing. We're the only platform that connects resume strategy → application → outcome at scale.
+
+**14. Post-Interview Debrief — "/debrief" (Month 2)**
+
+After a user has an interview:
+- User tells the agent what happened: questions asked, how they answered, interviewer reactions
+- Agent analyzes: "Based on what you described, the likely concern is X. Here's how to address it in the next round."
+- Expert adds: "This company's second round focuses heavily on system design. Prepare for Y specifically."
+- Tracks: which interview prep strategies led to offers vs rejections
+
+Why: Every competitor's relationship with the user ends at "application submitted." This extends our relationship through the entire funnel: diagnosis → application → interview → offer → negotiation. More touchpoints = more data = more value = more retention.
+
+**15. Pay-for-Performance Option — "Pay When You Get Interviews" (Month 4, experimental)**
+
+Alternative pricing model for Tier 2:
+- Pay $199 upfront (reduced from $699)
+- If you get 3+ interviews within 60 days: pay remaining $500
+- If you don't: you keep the $199 and owe nothing more
+- Total if successful: $699 (same as current Tier 2)
+- Total if unsuccessful: $199 (we absorb the loss)
+
+Why: This is the ultimate trust signal. "We only get fully paid if we deliver results." It reverses the risk entirely — the user risks $199, we risk $500 of our time. This would be the strongest conversion tool in the market but needs careful financial modeling.
+
+Risk: If callback rate is genuinely 30%+, then 90%+ of clients pay the full $699. If market conditions are bad, we absorb losses. Test with 20 clients before scaling.
+
+### 9.4 Updated Roadmap with New Features
+
+| Month | Build | Revenue Impact |
+|-------|-------|---------------|
+| 1 | Free ATS Checker (lead magnet) | Top-of-funnel traffic |
+| 1 | Application Package Mode | Core product |
+| 1 | `/diagnose` as entry point | Core product |
+| 2 | Post-Interview Debrief (`/debrief`) | Extends relationship through full funnel |
+| 2 | Mock Interview Module | Tier 2 value add |
+| 3 | Chrome Extension | Distribution channel |
+| 3 | Tiered Model Architecture | Cost optimization |
+| 4 | Pay-for-Performance (experimental) | Conversion accelerator |
+| 4 | Company Playbooks | Passive revenue for operators |
+| 6 | Operator Dashboard (web) | Platform scale |
+| 6+ | Outcome Benchmarking | Moat / data advantage |
+| 12 | Career Lifecycle Product | Retention |
+| 18 | Job Market Intelligence API | B2B revenue |
+
 ---
 
 ## 10. Go-to-Market Strategy
@@ -661,49 +907,54 @@ NOT: "I built a bot that mass-applied to 1000 jobs" (this triggers negative reac
 
 ```
 Revenue:
-  Per-app packages: 50 customers × 10-pack ($150)      = $7,500
-  Expert service: 5 clients × $1,000/mo                 = $5,000
-  Total                                                  = $12,500/mo
+  Tier 1 (Position Finder): 100 customers × avg $95      = $9,500
+  Tier 2 (Career Readiness): 5 clients × $699             = $3,495
+  Total                                                    = $13,095/mo
 
 Cost:
-  Claude Code                                            = $200
-  Total                                                  = $200
+  Claude Code                                              = $200
+  Refunds (Tier 2, ~10%):                                  = $350
+  Total                                                    = $550
 
-Profit:                                                  = $12,300/mo
+Profit:                                                    = $12,545/mo
 ```
 
 ### 11.2 Phase 2: Small Team (Month 3-6)
 
 ```
 Revenue:
-  Per-app packages: 200 customers × avg $150             = $30,000
-  Expert service: 3 operators × 8 clients × $800         = $19,200
-  Total                                                   = $49,200/mo
+  Tier 1: 350 customers × avg $100                         = $35,000
+  Tier 2: 15 clients × $699 (across 3 operators)           = $10,485
+  Playbooks: 50 sales × $49                                = $2,450
+  Total                                                     = $47,935/mo
 
 Cost:
-  Claude/API costs                                        = $2,000
-  Total                                                   = $2,000
+  Claude/API costs                                          = $2,000
+  Refunds (~10% of Tier 2)                                  = $1,050
+  Total                                                     = $3,050
 
-Profit:                                                   = $47,200/mo ($566K/yr)
+Profit:                                                     = $44,885/mo ($539K/yr)
 ```
 
 ### 11.3 Phase 3: Platform (Month 6-12)
 
 ```
 Revenue:
-  Per-app packages: 500 customers × avg $150             = $75,000
-  Operator SaaS: 20 operators × $99                       = $1,980
-  Operator take rate: 15% × 20 ops × $6K revenue         = $18,000
-  Playbooks: 200 sales × $49                              = $9,800
-  Total                                                   = $104,780/mo ($1.26M/yr)
+  Tier 1: 800 customers × avg $110                         = $88,000
+  Tier 2: 40 clients × $699 (across 10 operators)          = $27,960
+  Operator SaaS: 10 operators × $99                         = $990
+  Operator take rate: 15% × $27,960                         = $4,194
+  Playbooks: 300 sales × $49                                = $14,700
+  Total                                                     = $135,844/mo ($1.63M/yr)
 
 Cost:
-  Engineering (2 people)                                  = $15,000
-  AI infrastructure                                       = $5,000
-  Marketing                                               = $5,000
-  Total                                                   = $25,000
+  Engineering (2 people)                                    = $15,000
+  AI infrastructure                                         = $5,000
+  Marketing                                                 = $5,000
+  Refunds (~8% of Tier 2)                                   = $2,237
+  Total                                                     = $27,237
 
-Profit:                                                   = $79,780/mo ($957K/yr)
+Profit:                                                     = $108,607/mo ($1.30M/yr)
 ```
 
 ### 11.4 Phase 4: Scale (Month 12-24)
