@@ -24,6 +24,7 @@ Ask for depth during pre-search if unclear. Default to Opportunity Search.
 
 1. Read `data/config/candidate.yaml` for default search parameters
 2. Read `data/search_strategy.json` if it exists (load prior operator preferences)
+2b. Read `data/diagnostic.json` if it exists and note `calibration.adjustments` — outcome-based re-weighting written by `/diagnose`. If calibration exists, mention it in the targeting summary (e.g. "Calibration active: bigtech_em downweighted ×0.7 — 0/6 callbacks").
 3. Check optional network/contact data:
    - `data/network/linkedin_connections.csv` — user-exported 1st-degree LinkedIn connections
    - `data/contacts.json` — known contacts, likely hiring managers, recruiter contacts, Apollo/PDL exports
@@ -67,6 +68,12 @@ If user provided a custom title or location as argument, use that as an override
    - Salary fit if available
    - Skills overlap with candidate profile
    - Category fit from `data/config/categories.yaml` if available
+
+### Scoring Discipline
+
+- **Never score an unfetched posting.** If a job's `description` is empty or truncated, do not compute relevance from the title alone — set `"status": "needs_fetch"`, try fetching the job URL to fill the description, and only score once real JD text exists. A job that can't be fetched is listed separately as unscoreable, not guessed at.
+- **Hard constraints veto, they don't discount.** A job that fails a deal-breaker (location the candidate won't accept, no visa sponsorship when required, salary below the hard floor) is **excluded from the ranked table** and listed separately with the reason — a 90-point job that requires relocation ranking first is a failure of the ranking, not a strong result. Soft concerns (heavy travel, ambiguous remote policy) stay in the ranking with a visible ⚠ flag.
+- **These are triage scores.** Label the table as scored from JD text + profile only. The pre-apply briefing in `/apply` re-evaluates the chosen jobs in depth (company research, current news) — triage never substitutes for it.
 
 ## Phase C: Opportunity Enrichment (no pause unless data/API missing and user requested Deep Search)
 
@@ -147,6 +154,15 @@ opportunity_score =
 ```
 
 If a component is unavailable, keep the score transparent. Do not silently treat unknown as positive.
+
+### Calibration Re-weighting
+
+If `data/diagnostic.json` has a `calibration` block (written by `/diagnose` from real outcomes), apply its `adjustments` after computing the base opportunity score:
+
+- `category:X` with `action: downweight` and `factor: F` → multiply the opportunity score of jobs in category X by F
+- `category:X` with `action: upweight` → same, factor > 1, cap the result at 100
+
+Make every adjustment visible, never silent: adjusted jobs show both scores and the evidence, e.g. `Opp 64 (base 91, bigtech_em ×0.7 — 0/6 callbacks)`. The operator can say "ignore calibration" to rank on base scores. If there is no calibration block, skip this step — never infer adjustments from raw outcomes here; that analysis belongs to `/diagnose`.
 
 13. Add enrichment fields to each job before saving:
 

@@ -24,10 +24,19 @@ Analyze how well a resume matches a specific job description. Returns a 0-100 sc
    - Soft skills (leadership, stakeholder management)
    - Qualifications (years of experience, degree level)
 
-4. For each keyword, check if it appears in the resume:
-   - **IN**: keyword or clear synonym appears in resume
-   - **WEAK**: related concept mentioned but not the exact term
-   - **MISSING**: not found at all
+4. For each keyword, check if it appears in the resume and classify into four states (the distinction between the two missing states drives different actions):
+   - **COVERED**: exact term (or trivial inflection) appears
+   - **SYNONYM-ONLY**: concept present under a different term — ATS matching is often literal, so if the JD's exact term truthfully applies, recommend switching to it
+   - **MISSING (have it)**: the candidate genuinely has this skill (per profile/other materials) but the resume never says it → concrete quick fix
+   - **MISSING (gap)**: a genuine gap → never suggest adding it to the resume; suggest cover-letter framing instead
+
+## Step 2.5: Artifact Check (when scoring a file)
+
+If the input is a file (DOCX/PDF) rather than pasted text, score what a parser extracts, not what a human sees:
+
+1. Extract the text layer (`python-docx` for DOCX, `pdftotext -layout` for PDF). If extraction tooling is unavailable, say so and note the score is content-level only.
+2. Check: email/phone present as literal text, reading order matches visual order, no garbage characters, dates attached to every role and degree.
+3. Run the keyword analysis (Step 2) against the **extracted text**. Report any parseability failures as their own findings — a beautiful resume that extracts as garbage scores 0 with a real ATS.
 
 ## Step 3: Compute Score
 

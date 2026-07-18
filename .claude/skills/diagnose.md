@@ -15,6 +15,11 @@ This is the FIRST thing every new user should run. Everything else follows from 
 1. Read resume (from candidate.yaml path, or user uploads/pastes)
 2. Ask: "What roles are you targeting? Paste 2-3 job descriptions you're interested in, or describe the type of role."
 3. Ask: "How's your search going so far? How many applications, how many callbacks?"
+4. Read outcome evidence if it exists — this turns the diagnosis from self-reported estimates into measured data:
+   - `data/metrics/outcomes.json` — outcome records with strategy, ATS score, platform
+   - `data/applications_archive/*/outcome.md` — per-application archives (written by `/update-outcome`)
+   - `data/jobs.json` — to map each application's job back to its category
+   Only applications with a **final** status (offer, rejected, ghosted, withdrawn) count as calibration evidence; in-progress ones are noted but not counted.
 
 ## Step 2: Run Diagnostic
 
@@ -35,6 +40,20 @@ Analyze THREE layers (this is why 98% of resumes get filtered):
 - Compare: What story does the TARGET role need to hear?
 - Identify the GAP between these two stories
 - Map to categories: which categories is this resume strong for? Weak for?
+
+### Layer 0: Outcome Calibration (only when outcome evidence exists)
+
+If Step 1 found resolved applications, compute what the market actually said — this evidence outranks any estimate the three layers above produce:
+
+- **Per category**: callbacks / applications for each category the user applied in
+- **Per resume strategy**: conservative vs moderate vs aggressive callback rates
+- **Per platform**: response rates by submission channel
+- **ATS score vs outcome**: did higher-scored resumes actually get more callbacks?
+
+Rules:
+- Minimum 3 resolved applications before drawing any conclusion; below that, note "insufficient data" and skip
+- Flag but don't over-fit small samples (2 rejections in a category is a signal to watch, not proof)
+- Where calibration contradicts a layer score, say so explicitly: "Your bigtech_em resume scores 78 on paper, but 0/6 callbacks says the market disagrees — trust the market."
 
 ## Step 3: Identify Core Problem (PAUSE)
 
@@ -157,7 +176,18 @@ Save to `data/diagnostic.json` (or `data/clients/{name}/diagnostic.json`). This 
     {"id": 2, "priority": "high", "description": "Add keywords", "status": "pending"}
   ],
   "pre_diagnosis": {"applications": 50, "callbacks": 2, "callback_rate": 0.04},
-  "post_diagnosis": {"applications": 0, "callbacks": 0, "callback_rate": null}
+  "post_diagnosis": {"applications": 0, "callbacks": 0, "callback_rate": null},
+  "calibration": {
+    "computed_at": "ISO timestamp",
+    "sample_size": 9,
+    "category_callback_rates": {"growth_saas": {"applications": 5, "callbacks": 2, "rate": 0.4}, "bigtech_em": {"applications": 6, "callbacks": 0, "rate": 0.0}},
+    "strategy_callback_rates": {"aggressive": {"applications": 4, "callbacks": 2, "rate": 0.5}, "conservative": {"applications": 5, "callbacks": 0, "rate": 0.0}},
+    "platform_response_rates": {"greenhouse": 0.4, "linkedin": 0.1},
+    "adjustments": [
+      {"target": "category:bigtech_em", "action": "downweight", "factor": 0.7, "reason": "0/6 callbacks despite 78 paper score"},
+      {"target": "strategy:default", "action": "set", "value": "aggressive", "reason": "aggressive 2/4 vs conservative 0/5"}
+    ]
+  }
 }
 ```
 
@@ -165,6 +195,7 @@ Field notes:
 - `pre_diagnosis` comes from the user's answer in Step 1 ("how many applications, how many callbacks?")
 - `post_diagnosis` starts empty — `/update-outcome` fills it in as new applications get responses
 - `fixes_prescribed[].status` is updated by `/tailor-resume` (when a fix is applied) and `/update-outcome` (when validated)
+- `calibration` is written by this skill only (Layer 0), and only when ≥3 resolved applications exist — omit the field entirely below that threshold. `/find-jobs` reads `calibration.adjustments` to re-weight opportunity scores; `/tailor-resume` reads `strategy:default` adjustments to pick its default strategy. Each adjustment carries its evidence in `reason` so consumers can display why a score was changed.
 
 This data feeds into the outcome tracking system. When the user applies and gets callbacks (or doesn't), we can validate: "Did the diagnosis + fixes actually improve results?"
 

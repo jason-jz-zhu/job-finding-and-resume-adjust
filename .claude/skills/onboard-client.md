@@ -76,6 +76,23 @@ Structured intake to set up a new job seeker's profile and strategy.
    Your notes:
    ```
 
+## Step 4.5: Competency Mining (optional but recommended)
+
+Resumes chronically undersell. Scan the candidate's public footprint and documents to surface competencies they didn't write down. Additive only — this never modifies anything already collected, and nothing is saved without confirmation.
+
+1. **Sources** (skip any that don't exist, note what was skipped):
+   - GitHub profile from Step 1: fetch pinned + recent repos; note languages, frameworks, topics from each README
+   - Portfolio/personal site: tools, methods, projects mentioned
+   - Certifications and courses the operator mentions: look up the official syllabus/exam guide to extract what they actually cover
+   - Any extra documents provided (old resumes, LinkedIn export, reference letters): responsibilities, tools, competency language
+2. **Two-pass extraction, always both**:
+   - **Direct lookup**: for named tools/courses/certs, search for what skills they officially cover
+   - **Inference**: for each item regardless, reason about what competencies this work implies (problem domain, standard toolchain, methods required)
+3. **Present the grouped map for confirmation** before writing anything — each competency with its source (*GitHub — repo-name*, *Coursera — course title*, *reference letter — name*). Anything inferred from indirect signals is labeled as inferred.
+4. On confirmation, append to candidate.yaml's skills section **with source annotations kept** — the annotations make future re-runs idempotent (already-mined items are recognized and skipped).
+
+This matters most in operator mode: intake goes from "what the client remembered to write down" to "what the evidence shows" — and richer profiles directly improve `/find-jobs` fit scoring and `/tailor-resume`'s "missing (have it)" recovery.
+
 ## Step 5: Strategy Setting
 
 10. Set defaults based on everything discussed:

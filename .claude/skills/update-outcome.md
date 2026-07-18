@@ -65,6 +65,39 @@ user_invocable: true
    }
    ```
 
+## Step 3.5: Archive the Application
+
+Every application with an outcome gets a permanent archive folder: `data/applications_archive/{company}_{role}/` (operator mode: `data/clients/{name}/applications_archive/...`). Lowercase, underscores for spaces. Postings expire and resumes get re-tailored — the archive preserves what was actually submitted, which is what any future diagnosis or interview prep must reference.
+
+Create or update the folder with three files:
+
+1. **Resume copy** — copy (never move) the submitted resume file from the application's `resume_file` path. If a copy already exists in the archive, leave it: the archived version is what was actually submitted, never overwrite it with a fresher tailored version.
+2. **`job_posting.md`** — if it already exists, leave it. Otherwise save the full JD text from the job's `description` in `data/jobs.json`. If the description is empty, try fetching the job URL; if the posting is gone, ask the user to paste it or write a stub noting it is unavailable. Never reconstruct a posting from memory.
+3. **`outcome.md`** — write or update:
+
+   ```markdown
+   # Outcome: {Company} — {Role}
+
+   **Status:** screening | interview | offer | rejected | ghosted | withdrawn
+   **App ID:** app_xxx
+   **Resume strategy:** conservative | moderate | aggressive
+   **Date resolved:** YYYY-MM-DD   <- only for final statuses
+
+   ## Stages reached
+   - [x] Submitted (YYYY-MM-DD)
+   - [ ] Recruiter screen
+   - [ ] Hiring manager interview
+   - [ ] Technical/panel rounds
+   - [ ] Offer
+
+   ## Notes
+   <dated entries, appended per update, never rewritten>
+   ```
+
+   Update rules: tick stage checkboxes as reached (with dates), append dated entries to Notes, set `Date resolved` only when the status is final (offer accepted, rejected, ghosted, withdrawn). Re-running this skill on the same application is idempotent — it appends new information, never duplicates or rewrites history.
+
+**Boundary rule:** this skill writes data; it never interprets it. Calibration — turning outcome patterns into scoring adjustments — belongs to `/diagnose` (see Step 6).
+
 ## Step 4: Show Updated Metrics + Diagnosis Verification
 
 8. If `data/diagnostic.json` exists, compare to pre-diagnosis baseline:
@@ -114,3 +147,20 @@ user_invocable: true
 
 12. If outcome is "ghosted":
     - Suggest: "Want me to draft a follow-up email?"
+
+## Step 6: Calibration Handoff
+
+Count the archived applications (`data/applications_archive/*/outcome.md`) with a **final** status — offer, rejected, ghosted, or withdrawn. In-progress applications (screening, interview) have no final signal yet and don't count.
+
+Suggest re-running `/diagnose` when either condition is met:
+- **3 or more** applications are resolved since the last diagnosis (`diagnosed_at` in `data/diagnostic.json`), or
+- **2 or more** resolved applications share a pattern: same category rejected/ghosted twice, same resume strategy failing repeatedly, same platform going silent
+
+```
+You now have [N] resolved applications on record ([pattern observed, if any]).
+Run /diagnose to fold them into your scoring calibration — it adjusts category
+weights and strategy defaults based on what actually got callbacks, so
+/find-jobs ranks future opportunities by real evidence instead of estimates.
+```
+
+Do **not** compute or write calibration data here — `/diagnose` owns that analysis. Writing it in two places would let them drift apart.

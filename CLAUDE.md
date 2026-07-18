@@ -14,7 +14,7 @@ Everything else is you + built-in tools:
 - **Skills**: 13 slash commands (see below)
 - **Conversation**: Resume tailoring, ATS scoring, cover letters, ranking, dedup — you do these directly
 
-## 13 Skills
+## 14 Skills
 
 **`/diagnose` is the entry point. Everything else follows from the diagnosis.**
 
@@ -37,6 +37,7 @@ Everything else is you + built-in tools:
 | | `/assess-readiness` | Per-category readiness score + improvement plan |
 | Tracking | `/job-status` | Application dashboard + outcome metrics |
 | | `/update-outcome` | Record interview/offer/rejection |
+| | `/interview-prep` | Pre-interview: stage-specific prep pack from the application archive + mock interview (Tier 2) |
 | | `/debrief` | Post-interview analysis: what went well, concerns, next round prep |
 | | `/daily-briefing` | Daily intelligence: new jobs, signals, follow-ups |
 | Operator | `/operator-dashboard` | Multi-client management + revenue |
@@ -97,8 +98,9 @@ All persistence is JSON. You read and write these directly.
 | `data/resumes.json` | Resume metadata (base + tailored versions) |
 | `data/search_strategy.json` | Operator's targeting preferences per session |
 | `data/metrics/outcomes.json` | Application outcomes for learning (callbacks, interviews, offers) |
-| `data/diagnostic.json` | Career diagnosis: core problem, 3-layer scores, fix plan, before/after metrics (created by `/diagnose`) |
+| `data/diagnostic.json` | Career diagnosis: core problem, 3-layer scores, fix plan, before/after metrics, outcome calibration (created by `/diagnose`) |
 | `data/readiness.json` | Per-category readiness scores + improvement plan (created by `/assess-readiness`) |
+| `data/applications_archive/{company}_{role}/` | Per-application archive: submitted resume copy, JD full text, `outcome.md` with stages + dated notes (written by `/update-outcome`, read by `/diagnose` for calibration) |
 
 ### Operator Mode (multi-client)
 
@@ -119,6 +121,7 @@ All persistence is JSON. You read and write these directly.
 | `data/operator/revenue.json` | Operator revenue tracking |
 | `data/metrics/outcomes.json` | Cross-client outcome data (shared) |
 | `data/clients/{name}/diagnostic.json` | Client's career diagnosis (created by `/diagnose`) |
+| `data/clients/{name}/applications_archive/` | Client's per-application archives (submitted resume, JD, outcome.md) |
 
 ### JSON Schemas
 
@@ -138,9 +141,21 @@ All persistence is JSON. You read and write these directly.
     {"id": 2, "priority": "high", "description": "Add keywords", "status": "pending"}
   ],
   "pre_diagnosis": {"applications": 50, "callbacks": 2, "callback_rate": 0.04},
-  "post_diagnosis": {"applications": 15, "callbacks": 5, "callback_rate": 0.33}
+  "post_diagnosis": {"applications": 15, "callbacks": 5, "callback_rate": 0.33},
+  "calibration": {
+    "computed_at": "2026-07-14T10:00:00Z",
+    "sample_size": 9,
+    "category_callback_rates": {"growth_saas": {"applications": 5, "callbacks": 2, "rate": 0.4}},
+    "strategy_callback_rates": {"aggressive": {"applications": 4, "callbacks": 2, "rate": 0.5}},
+    "platform_response_rates": {"greenhouse": 0.4},
+    "adjustments": [
+      {"target": "category:bigtech_em", "action": "downweight", "factor": 0.7, "reason": "0/6 callbacks despite 78 paper score"}
+    ]
+  }
 }
 ```
+
+`calibration` is written only by `/diagnose` and only once ≥3 applications have final outcomes. `/find-jobs` applies `adjustments` to opportunity scores (visibly, never silently); `/update-outcome` archives each application to `data/applications_archive/{company}_{role}/` and suggests re-running `/diagnose` when 3+ outcomes are resolved or a failure pattern repeats.
 
 **data/jobs.json** — array of:
 ```json
