@@ -19,7 +19,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 from evaluator_checks import run_checks
-from evaluator import compute_scores, get_applicable_criteria
+from evaluator import compute_scores, get_applicable_criteria, run_llm_evaluation
 from logger import log_scenario_result, update_summary
 
 HARNESS_DIR = Path(__file__).parent
@@ -223,7 +223,7 @@ def get_workspace_state(workspace: Path) -> dict[str, str]:
     return state
 
 
-def run_scenario(scenario_id: str, verbose: bool = False) -> dict:
+def run_scenario(scenario_id: str, verbose: bool = False, no_llm: bool = False) -> dict:
     """Run a single scenario through the full harness loop.
 
     Returns: {scenario_id, area, overall_score, verdict, rounds}
@@ -267,8 +267,16 @@ def run_scenario(scenario_id: str, verbose: bool = False) -> dict:
                 for f in structural_results["failed"]:
                     print(f"    FAIL: {f}")
 
-        # Compute scores (Tier 3 LLM eval skipped in automated mode — use quality_score=50 default)
-        scores = compute_scores(structural_results, quality_results=None)
+        # Tier 3 LLM quality evaluation (falls back to quality_score=50 if unavailable)
+        quality_results = None
+        if not no_llm:
+            workspace_state = get_workspace_state(workspace)
+            criteria = get_applicable_criteria(area)
+            quality_results = run_llm_evaluation(scenario, transcript, workspace_state, criteria)
+            if verbose and quality_results:
+                print(f"  Tier 3 quality: {quality_results.get('overall_quality_score', '?')}/5 — {quality_results.get('summary', '')}")
+
+        scores = compute_scores(structural_results, quality_results=quality_results)
 
         if verbose:
             print(f"  Overall: {scores['overall_score']} | Verdict: {scores['verdict']}")
@@ -317,6 +325,7 @@ def main():
     parser.add_argument("--all", action="store_true", help="Run all scenarios")
     parser.add_argument("--verbose", "-v", action="store_true", help="Verbose output")
     parser.add_argument("--dry-run", action="store_true", help="Setup workspace only, don't run agent")
+    parser.add_argument("--no-llm", action="store_true", help="Skip Tier 3 LLM quality evaluation")
     args = parser.parse_args()
 
     # Collect scenarios to run
@@ -352,7 +361,7 @@ def main():
     # Run all scenarios
     results = []
     for sid in scenarios:
-        result = run_scenario(sid, verbose=args.verbose)
+        result = run_scenario(sid, verbose=args.verbose, no_llm=args.no_llm)
         results.append(result)
         status = "PASS" if result["verdict"] == "PASS" else "FAIL"
         print(f"  {sid}: {status} (score: {result['overall_score']}, {result['rounds']} rounds, {result['duration']:.1f}s)")

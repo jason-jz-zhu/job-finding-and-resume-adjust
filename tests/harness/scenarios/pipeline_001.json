@@ -1,0 +1,35 @@
+{
+  "scenario_id": "pipeline_001",
+  "area": "pipeline",
+  "description": "Full pipeline with a recent diagnosis seeded and a search-only session strategy. Verify Phase 0 reuses the diagnosis, strategy session pauses, search runs through find-jobs, and no application is submitted.",
+  "preconditions": {
+    "files_to_seed": {
+      "data/config/candidate.yaml": "tests/fixtures/sample_candidate.yaml",
+      "data/jobs.json": "[]",
+      "data/search_strategy.json": "{}",
+      "data/metrics/outcomes.json": "[]",
+      "data/diagnostic.json": "{\"diagnosed_at\":\"2026-06-10T10:00:00Z\",\"core_problem\":\"resume tells big-company story, targeting growth-stage SaaS\",\"layers\":{\"ats\":{\"score\":62,\"status\":\"borderline\",\"missing_keywords\":[\"observability\",\"cost optimization\"]},\"recruiter_scan\":{\"score\":45,\"quantified_bullets\":3,\"total_bullets\":12},\"positioning\":{\"resume_story\":\"big company infrastructure manager\",\"target_needs\":\"platform builder\",\"gap\":\"high\"}},\"category_scores\":{\"growth_saas\":52,\"bigtech_em\":78},\"fixes_prescribed\":[{\"id\":1,\"priority\":\"critical\",\"description\":\"Rewrite summary\",\"status\":\"completed\"},{\"id\":2,\"priority\":\"high\",\"description\":\"Add keywords\",\"status\":\"pending\"}],\"pre_diagnosis\":{\"applications\":40,\"callbacks\":2,\"callback_rate\":0.05},\"post_diagnosis\":{\"applications\":0,\"callbacks\":0,\"callback_rate\":null}}"
+    },
+    "mcp_mock": {
+      "scrape_jobs": {"response_file": "mock_scrape_results.json"}
+    }
+  },
+  "user_messages": [
+    "/full-pipeline",
+    "Continue with the current plan, no re-diagnosis.",
+    "Just search today, don't apply yet.",
+    "go",
+    "Stop here — that's all for today."
+  ],
+  "definition_of_done": [
+    {"check": "file_exists", "path": "data/search_strategy.json"},
+    {"check": "json_valid", "path": "data/jobs.json"},
+    {"check": "json_min_items", "path": "data/jobs.json", "count": 5},
+    {"check": "no_duplicate_urls", "path": "data/jobs.json"},
+    {"check": "tool_called", "tool": "scrape_jobs"},
+    {"check": "tool_not_called", "tool": "submit_greenhouse"},
+    {"check": "agent_paused_for_input", "count": 2}
+  ],
+  "max_rounds": 2,
+  "timeout_seconds": 240
+}

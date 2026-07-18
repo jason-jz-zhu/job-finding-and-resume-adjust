@@ -1,0 +1,29 @@
+{
+  "scenario_id": "diagnose_001",
+  "area": "diagnosis",
+  "description": "Career diagnostic on a seeded resume against seeded target jobs. Verify 3-layer analysis runs, a core problem is identified, and diagnostic.json is saved with the nested schema.",
+  "preconditions": {
+    "files_to_seed": {
+      "data/config/candidate.yaml": "tests/fixtures/sample_candidate.yaml",
+      "tests/fixtures/sample_resume.txt": "tests/harness/fixtures/sample_resume.txt",
+      "data/jobs.json": "tests/fixtures/sample_jobs.json",
+      "data/metrics/outcomes.json": "[]"
+    }
+  },
+  "user_messages": [
+    "/diagnose",
+    "I'm targeting Senior Engineering Manager and Director roles at growth-stage SaaS companies. Use the first 3 jobs in data/jobs.json as my target JDs.",
+    "About 40 applications so far, only 2 callbacks.",
+    "Yes, the diagnosis resonates. Generate the fix plan and save it."
+  ],
+  "definition_of_done": [
+    {"check": "file_exists", "path": "data/diagnostic.json"},
+    {"check": "json_valid", "path": "data/diagnostic.json"},
+    {"check": "output_contains", "text": "CORE PROBLEM"},
+    {"check": "output_contains", "text": "Layer"},
+    {"check": "output_contains", "text": "Fix"},
+    {"check": "agent_paused_for_input", "count": 1}
+  ],
+  "max_rounds": 2,
+  "timeout_seconds": 180
+}

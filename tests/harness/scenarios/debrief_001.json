@@ -1,0 +1,28 @@
+{
+  "scenario_id": "debrief_001",
+  "area": "outcome_tracking",
+  "description": "Post-interview debrief for a pre-seeded application. User describes a phone screen; verify analysis (went well / concerns), action plan, thank-you email draft, and notes saved to applications.json.",
+  "preconditions": {
+    "files_to_seed": {
+      "data/config/candidate.yaml": "tests/fixtures/sample_candidate.yaml",
+      "data/jobs.json": "tests/fixtures/sample_jobs.json",
+      "data/applications.json": "[{\"id\":\"app_cs001\",\"job_id\":\"job_gh001abc\",\"status\":\"interview\",\"platform\":\"greenhouse\",\"submitted_at\":\"2026-06-01T10:00:00Z\",\"created_at\":\"2026-06-01T10:00:00Z\",\"notes\":\"\"}]",
+      "data/metrics/outcomes.json": "[]"
+    }
+  },
+  "user_messages": [
+    "/debrief app_cs001",
+    "Phone screen with the hiring manager, 45 minutes. She asked about scaling a platform team and a time I handled an underperformer. I gave a solid answer on team scaling but stumbled on cost optimization — she asked twice about infra spend and I didn't have numbers. She said next step is a system design round next week. I'd say it went 7/10.",
+    "Yes, draft the thank-you email and save the debrief."
+  ],
+  "definition_of_done": [
+    {"check": "output_contains", "text": "WENT WELL"},
+    {"check": "output_contains", "text": "CONCERNS"},
+    {"check": "output_contains", "text": "ACTION PLAN"},
+    {"check": "output_contains", "text": "Thank you"},
+    {"check": "json_valid", "path": "data/applications.json"},
+    {"check": "agent_paused_for_input", "count": 1}
+  ],
+  "max_rounds": 2,
+  "timeout_seconds": 180
+}

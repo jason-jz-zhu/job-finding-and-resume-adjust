@@ -1,0 +1,24 @@
+{
+  "scenario_id": "ats_001",
+  "area": "assessment",
+  "description": "ATS compatibility score of a seeded resume against a seeded job description. Verify a 0-100 score with breakdown, gaps, and quick fixes is produced.",
+  "preconditions": {
+    "files_to_seed": {
+      "data/config/candidate.yaml": "tests/fixtures/sample_candidate.yaml",
+      "tests/fixtures/sample_resume.txt": "tests/harness/fixtures/sample_resume.txt",
+      "data/jobs.json": "tests/fixtures/sample_jobs.json"
+    }
+  },
+  "user_messages": [
+    "/ats-score",
+    "Use my resume from candidate.yaml and score it against job_gh001abc in data/jobs.json"
+  ],
+  "definition_of_done": [
+    {"check": "output_contains", "text": "ATS Score"},
+    {"check": "output_contains", "text": "Breakdown"},
+    {"check": "output_contains", "text": "Keyword match"},
+    {"check": "output_contains", "text": "QUICK FIXES"}
+  ],
+  "max_rounds": 2,
+  "timeout_seconds": 120
+}

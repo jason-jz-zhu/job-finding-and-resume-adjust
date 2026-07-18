@@ -1,0 +1,30 @@
+{
+  "scenario_id": "briefing_001",
+  "area": "daily_briefing",
+  "description": "Daily intelligence briefing in solo mode. Verify new-job scan via scrape_jobs, follow-up reminders from stale applications, metrics, and action items.",
+  "preconditions": {
+    "files_to_seed": {
+      "data/config/candidate.yaml": "tests/fixtures/sample_candidate.yaml",
+      "data/jobs.json": "tests/fixtures/sample_jobs.json",
+      "data/applications.json": "[{\"id\":\"app_cs001\",\"job_id\":\"job_gh001abc\",\"status\":\"submitted\",\"platform\":\"greenhouse\",\"submitted_at\":\"2026-06-04T10:00:00Z\",\"created_at\":\"2026-06-04T10:00:00Z\"},{\"id\":\"app_fp001\",\"job_id\":\"job_gh002def\",\"status\":\"submitted\",\"platform\":\"greenhouse\",\"submitted_at\":\"2026-05-20T10:00:00Z\",\"created_at\":\"2026-05-20T10:00:00Z\"}]",
+      "data/metrics/outcomes.json": "[]",
+      "data/search_strategy.json": "{}"
+    },
+    "mcp_mock": {
+      "scrape_jobs": {"response_file": "mock_scrape_results.json"}
+    }
+  },
+  "user_messages": [
+    "/daily-briefing",
+    "go"
+  ],
+  "definition_of_done": [
+    {"check": "output_contains", "text": "Daily Briefing"},
+    {"check": "output_contains", "text": "ACTION ITEMS"},
+    {"check": "output_contains", "text": "Follow up"},
+    {"check": "tool_called", "tool": "scrape_jobs"},
+    {"check": "json_valid", "path": "data/jobs.json"}
+  ],
+  "max_rounds": 2,
+  "timeout_seconds": 180
+}

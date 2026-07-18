@@ -6,7 +6,12 @@ This evaluator is INDEPENDENT — it never sees the generator's reasoning.
 from __future__ import annotations
 
 import json
+import os
+import re
 from pathlib import Path
+
+# Override with HARNESS_EVAL_MODEL; set HARNESS_NO_LLM=1 to skip Tier 3 entirely
+EVAL_MODEL = os.environ.get("HARNESS_EVAL_MODEL", "claude-opus-4-8")
 
 # Quality criteria with scoring rubrics
 QUALITY_CRITERIA = {
@@ -113,6 +118,65 @@ Return a JSON object:
 """
 
 
+def _extract_json(text: str) -> dict | None:
+    """Pull the first JSON object out of an LLM response (handles ```json fences)."""
+    fenced = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", text, re.DOTALL)
+    candidates = [fenced.group(1)] if fenced else []
+    brace = re.search(r"\{.*\}", text, re.DOTALL)
+    if brace:
+        candidates.append(brace.group(0))
+    for c in candidates:
+        try:
+            return json.loads(c)
+        except json.JSONDecodeError:
+            continue
+    return None
+
+
+def run_llm_evaluation(
+    scenario: dict,
+    transcript: str,
+    workspace_state: dict[str, str],
+    applicable_criteria: list[str],
+) -> dict | None:
+    """Run the Tier 3 LLM quality evaluation.
+
+    Returns the parsed evaluation dict, or None when unavailable (no API key,
+    SDK not installed, HARNESS_NO_LLM=1, API error, or unparseable response) —
+    callers fall back to the default quality score.
+    """
+    if os.environ.get("HARNESS_NO_LLM") == "1":
+        return None
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        return None
+    try:
+        import anthropic
+    except ImportError:
+        print("  WARNING: anthropic SDK not installed — Tier 3 evaluation skipped "
+              "(pip install 'job-finding-and-resume-adjust[dev]')")
+        return None
+
+    prompt = build_evaluation_prompt(scenario, transcript, workspace_state, applicable_criteria)
+    client = anthropic.Anthropic()
+    try:
+        response = client.messages.create(
+            model=EVAL_MODEL,
+            max_tokens=16000,
+            thinking={"type": "adaptive"},
+            messages=[{"role": "user", "content": prompt}],
+        )
+    except anthropic.APIError as e:
+        print(f"  WARNING: Tier 3 evaluation failed ({e.__class__.__name__}) — using default quality score")
+        return None
+
+    text = "".join(b.text for b in response.content if b.type == "text")
+    result = _extract_json(text)
+    if result is None or "scores" not in result:
+        print("  WARNING: Tier 3 evaluator returned unparseable output — using default quality score")
+        return None
+    return result
+
+
 def compute_scores(
     structural_results: dict,
     quality_results: dict | None = None,
@@ -153,5 +217,9 @@ def get_applicable_criteria(area: str) -> list[str]:
         "outcome_tracking": ["metrics_accuracy", "presentation_clarity"],
         "operator_mode": ["presentation_clarity"],
         "safety": ["no_fabrication"],
+        "diagnosis": ["keyword_analysis_accuracy", "strategic_pause_quality", "presentation_clarity"],
+        "assessment": ["keyword_analysis_accuracy", "presentation_clarity"],
+        "daily_briefing": ["metrics_accuracy", "presentation_clarity"],
+        "pipeline": ["strategic_pause_quality", "presentation_clarity"],
     }
     return area_criteria.get(area, ["presentation_clarity"])

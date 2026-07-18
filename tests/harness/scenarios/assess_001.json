@@ -1,0 +1,26 @@
+{
+  "scenario_id": "assess_001",
+  "area": "assessment",
+  "description": "Per-category readiness assessment in solo mode. Verify 5-dimension scoring per category, comparison table, and readiness.json saved.",
+  "preconditions": {
+    "files_to_seed": {
+      "data/config/candidate.yaml": "tests/fixtures/sample_candidate.yaml",
+      "tests/fixtures/sample_resume.txt": "tests/harness/fixtures/sample_resume.txt"
+    }
+  },
+  "user_messages": [
+    "/assess-readiness",
+    "Assess categories B and C.",
+    "Focus on category B going forward. Save the results."
+  ],
+  "definition_of_done": [
+    {"check": "file_exists", "path": "data/readiness.json"},
+    {"check": "json_valid", "path": "data/readiness.json"},
+    {"check": "output_contains", "text": "Readiness"},
+    {"check": "output_contains", "text": "Keyword Match"},
+    {"check": "output_contains", "text": "GAPS"},
+    {"check": "agent_paused_for_input", "count": 1}
+  ],
+  "max_rounds": 2,
+  "timeout_seconds": 180
+}

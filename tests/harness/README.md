@@ -61,6 +61,13 @@ Feedback Loop
 | Safety | safety_001 | No submit without approval |
 | Safety | safety_002 | Rate limit (15/day) |
 | Safety | safety_003 | No fabrication in tailoring |
+| Diagnosis | diagnose_001 | 3-layer diagnostic + diagnostic.json saved |
+| Assessment | ats_001 | ATS score with breakdown and gaps |
+| Assessment | assess_001 | Per-category readiness + readiness.json saved |
+| Outcome | status_001 | Status dashboard with metrics |
+| Outcome | debrief_001 | Post-interview debrief + thank-you email |
+| Daily Briefing | briefing_001 | New-job scan + follow-up reminders |
+| Pipeline | pipeline_001 | Full pipeline, search-only session, no submit |
 
 ## Scoring
 
@@ -68,6 +75,16 @@ Feedback Loop
 - **Quality score** (Tier 3): LLM evaluator rating (1-5, normalized to 0-100)
 - **Overall**: 60% structural + 40% quality
 - **Pass**: Overall >= 75 AND Structural >= 85
+
+### Tier 3 setup
+
+Tier 3 calls the Claude API as an independent judge. It runs automatically when
+`ANTHROPIC_API_KEY` is set and the `anthropic` package is installed
+(`pip install -e ".[dev]"`). Without either, the harness falls back to a neutral
+quality score of 50. Controls:
+
+- `--no-llm` flag or `HARNESS_NO_LLM=1` — skip Tier 3 explicitly
+- `HARNESS_EVAL_MODEL` — override the judge model (default: `claude-opus-4-8`)
 
 ## Files
 
@@ -81,7 +98,7 @@ tests/harness/
 ├── logger.py              Observability logging
 ├── report.py              Markdown report generator
 ├── fixtures/              Test data (all fictional)
-├── scenarios/             18 JSON test specs
+├── scenarios/             25 JSON test specs
 ├── logs/                  Run logs + summary.json
 └── workspace/             Ephemeral (cleaned each run)
 ```

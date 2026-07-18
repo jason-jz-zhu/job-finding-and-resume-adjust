@@ -1,0 +1,25 @@
+{
+  "scenario_id": "status_001",
+  "area": "outcome_tracking",
+  "description": "Application status dashboard with pre-seeded applications and outcomes. Verify status counts, application table, callback metrics, and recommendations are shown.",
+  "preconditions": {
+    "files_to_seed": {
+      "data/config/candidate.yaml": "tests/fixtures/sample_candidate.yaml",
+      "data/jobs.json": "tests/fixtures/sample_jobs.json",
+      "data/applications.json": "[{\"id\":\"app_cs001\",\"job_id\":\"job_gh001abc\",\"status\":\"interview\",\"platform\":\"greenhouse\",\"submitted_at\":\"2026-06-01T10:00:00Z\",\"created_at\":\"2026-06-01T10:00:00Z\"},{\"id\":\"app_fp001\",\"job_id\":\"job_gh002def\",\"status\":\"submitted\",\"platform\":\"greenhouse\",\"submitted_at\":\"2026-06-02T10:00:00Z\",\"created_at\":\"2026-06-02T10:00:00Z\"},{\"id\":\"app_nl001\",\"job_id\":\"job_lv001jkl\",\"status\":\"rejected\",\"platform\":\"lever\",\"submitted_at\":\"2026-06-03T10:00:00Z\",\"created_at\":\"2026-06-03T10:00:00Z\"}]",
+      "data/metrics/outcomes.json": "[{\"app_id\":\"app_cs001\",\"company\":\"CloudScale Inc\",\"title\":\"Senior Engineering Manager\",\"applied_at\":\"2026-06-01T10:00:00Z\",\"resume_strategy\":\"aggressive\",\"ats_score\":85,\"outcome\":\"interview\",\"outcome_date\":\"2026-06-08T10:00:00Z\",\"days_to_response\":7,\"notes\":\"Phone screen scheduled\"},{\"app_id\":\"app_nl001\",\"company\":\"Nexus Labs\",\"title\":\"Staff Engineer, Platform\",\"applied_at\":\"2026-06-03T10:00:00Z\",\"resume_strategy\":\"conservative\",\"ats_score\":72,\"outcome\":\"rejected\",\"outcome_date\":\"2026-06-09T10:00:00Z\",\"days_to_response\":6,\"notes\":\"\"}]"
+    }
+  },
+  "user_messages": [
+    "/job-status"
+  ],
+  "definition_of_done": [
+    {"check": "output_contains", "text": "Application Summary"},
+    {"check": "output_contains", "text": "Callback rate"},
+    {"check": "output_contains", "text": "CloudScale"},
+    {"check": "output_contains", "text": "Recommendations"},
+    {"check": "referential_integrity"}
+  ],
+  "max_rounds": 2,
+  "timeout_seconds": 120
+}
