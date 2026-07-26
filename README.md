@@ -12,7 +12,13 @@ You applied to 50 jobs and got 2 callbacks. You don't know why.
 
 Is it your resume keywords? Your career narrative? Your target roles? The companies you're picking? You have no idea — and no tool tells you. They just say "your ATS score is 65, add more keywords." That's treating the symptom, not the disease.
 
-**The real problem isn't a machine auto-rejecting you — that's a myth.** Recruiter surveys show 92% of ATS systems don't auto-reject on formatting or keywords; a human sees the vast majority of applications. The real problem: that human faces hundreds of applicants per opening, spends seconds on the first scan, and only ~2-3% of applications convert to an interview. Your resume dies at the human scan — because it tells the wrong story to the wrong audience.
+**"The machine auto-rejected your resume for missing keywords" — that's a myth.** Recruiter surveys show 92% of ATS deployments don't auto-reject on formatting or keywords. What actually kills applications is three different things:
+
+1. **Knockout questions** (work authorization, years of experience, location, shift) — universal, and a wrong answer is an instant, unreviewed rejection
+2. **The human scan** — hundreds of applicants per opening, seconds per resume, ~2-3% convert to an interview; the wrong story loses here
+3. **AI pre-screening** — growing fast: ~19% of hiring managers already use AI to screen candidates out before human review
+
+Keywords still matter — for ranking and search visibility, not auto-rejection. Your resume mostly dies at the human scan, because it tells the wrong story to the wrong audience.
 
 ## The Solution
 

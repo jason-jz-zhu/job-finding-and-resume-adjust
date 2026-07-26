@@ -137,4 +137,5 @@ If platform requires browser:
 - NEVER submit without operator approval
 - CAPTCHA: tell operator "Please solve the CAPTCHA in the browser, then tell me to continue"
 - Salary/visa/work auth: confirm values with operator before filling
+- **Knockout questions are instant, unreviewed rejections** — application-form screeners (work authorization, minimum years, location, shift availability) auto-reject on a wrong answer before any human or resume screen. In the pre-apply briefing, list every screening question against the JD's hard requirements, flag any where the candidate's true answer fails the requirement (apply anyway is usually wasted quota), and never shade an answer to pass a knockout — that's fabrication with legal exposure, not tailoring
 - Max 15 applications per day, 3-min delay between browser submissions

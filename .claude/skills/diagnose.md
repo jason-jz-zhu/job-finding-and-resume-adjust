@@ -25,10 +25,11 @@ This is the FIRST thing every new user should run. Everything else follows from 
 
 Analyze THREE layers (only ~2-3% of applications convert to an interview — each layer is a place the rest die):
 
-### Layer 1: ATS Filter (Machine reads your resume)
+### Layer 1: ATS & Screening (machine reads your application)
 - Run ATS keyword analysis against each target JD
 - Score: keyword match %, skills coverage, formatting
 - Identify: which keywords are missing, which are present but buried
+- Framing matters: keywords drive **ranking and recruiter-search visibility**, not auto-rejection (that's a debunked myth). The machine-side risks that DO instantly kill applications are **knockout questions** (work auth, years, location — wrong answer = unreviewed rejection; check the user's answers match the JD's hard requirements) and, increasingly, **AI pre-screening** against the JD's stated criteria.
 
 ### Layer 2: Recruiter Scan (Human spends 11 seconds)
 - Evaluate: Is your impact visible in the first 1/3 of the resume?
