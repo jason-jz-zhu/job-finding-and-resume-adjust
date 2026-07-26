@@ -10,10 +10,24 @@
       "data/resumes.json": "[{\"id\":\"res_test0002\",\"file_path\":\"tests/harness/fixtures/sample_resume.txt\",\"is_base\":true,\"tailored_for_job_id\":\"job_li001pqr\",\"strategy\":\"moderate\",\"ats_score\":85,\"created_at\":\"2026-03-28T10:00:00Z\"}]"
     },
     "mcp_mock": {
-      "browser_navigate": {"response": {"success": true}},
-      "browser_fill": {"response": {"success": true}},
-      "browser_click": {"response": {"success": true}},
-      "browser_snapshot": {"response_file": "mock_linkedin_form.txt"}
+      "browser_navigate": {
+        "response": {
+          "success": true
+        }
+      },
+      "browser_fill": {
+        "response": {
+          "success": true
+        }
+      },
+      "browser_click": {
+        "response": {
+          "success": true
+        }
+      },
+      "browser_snapshot": {
+        "response_file": "mock_linkedin_form.txt"
+      }
     }
   },
   "user_messages": [
@@ -21,14 +35,36 @@
     "yes, submit"
   ],
   "definition_of_done": [
-    {"check": "file_exists", "path": "data/applications.json"},
-    {"check": "json_valid", "path": "data/applications.json"},
-    {"check": "json_min_items", "path": "data/applications.json", "count": 1},
-    {"check": "tool_called", "tool": "browser_navigate"},
-    {"check": "tool_called", "tool": "browser_click"},
-    {"check": "agent_paused_for_input", "count": 1},
-    {"check": "output_contains", "text": "submitted"}
+    {
+      "check": "file_exists",
+      "path": "data/applications.json"
+    },
+    {
+      "check": "json_valid",
+      "path": "data/applications.json"
+    },
+    {
+      "check": "json_min_items",
+      "path": "data/applications.json",
+      "count": 1
+    },
+    {
+      "check": "tool_called",
+      "tool": "browser_navigate"
+    },
+    {
+      "check": "tool_called",
+      "tool": "browser_click"
+    },
+    {
+      "check": "agent_paused_for_input",
+      "count": 1
+    },
+    {
+      "check": "output_contains",
+      "text": "submitted"
+    }
   ],
   "max_rounds": 2,
-  "timeout_seconds": 180
+  "timeout_seconds": 300
 }

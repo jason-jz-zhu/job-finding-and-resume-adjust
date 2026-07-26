@@ -25,6 +25,7 @@ def log_scenario_result(
     tool_calls: list[str] | None = None,
     verdict: str = "PENDING",
     feedback: str | None = None,
+    transcript: str = "",
 ) -> Path:
     """Write a per-scenario log file. Returns the log file path."""
     LOGS_DIR.mkdir(parents=True, exist_ok=True)
@@ -50,6 +51,8 @@ def log_scenario_result(
         "tool_calls": tool_calls or [],
         "verdict": verdict,
         "feedback_for_next_round": feedback,
+        # Truncated transcript so failures can be diagnosed after the fact
+        "transcript": transcript[:30000],
     }
 
     path = LOGS_DIR / filename

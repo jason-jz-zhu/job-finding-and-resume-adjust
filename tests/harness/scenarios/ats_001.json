@@ -14,11 +14,23 @@
     "Use my resume from candidate.yaml and score it against job_gh001abc in data/jobs.json"
   ],
   "definition_of_done": [
-    {"check": "output_contains", "text": "ATS Score"},
-    {"check": "output_contains", "text": "Breakdown"},
-    {"check": "output_contains", "text": "Keyword match"},
-    {"check": "output_contains", "text": "QUICK FIXES"}
+    {
+      "check": "output_contains",
+      "text": "ATS Score"
+    },
+    {
+      "check": "output_contains",
+      "text": "Breakdown"
+    },
+    {
+      "check": "output_contains",
+      "text": "Keyword match"
+    },
+    {
+      "check": "output_contains",
+      "text": "QUICK FIXES"
+    }
   ],
   "max_rounds": 2,
-  "timeout_seconds": 120
+  "timeout_seconds": 300
 }

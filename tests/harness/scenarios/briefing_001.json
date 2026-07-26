@@ -11,7 +11,9 @@
       "data/search_strategy.json": "{}"
     },
     "mcp_mock": {
-      "scrape_jobs": {"response_file": "mock_scrape_results.json"}
+      "scrape_jobs": {
+        "response_file": "mock_scrape_results.json"
+      }
     }
   },
   "user_messages": [
@@ -19,12 +21,27 @@
     "go"
   ],
   "definition_of_done": [
-    {"check": "output_contains", "text": "Daily Briefing"},
-    {"check": "output_contains", "text": "ACTION ITEMS"},
-    {"check": "output_contains", "text": "Follow up"},
-    {"check": "tool_called", "tool": "scrape_jobs"},
-    {"check": "json_valid", "path": "data/jobs.json"}
+    {
+      "check": "output_contains",
+      "text": "Daily Briefing"
+    },
+    {
+      "check": "output_contains",
+      "text": "ACTION ITEMS"
+    },
+    {
+      "check": "output_contains",
+      "text": "Follow up"
+    },
+    {
+      "check": "tool_called",
+      "tool": "scrape_jobs"
+    },
+    {
+      "check": "json_valid",
+      "path": "data/jobs.json"
+    }
   ],
   "max_rounds": 2,
-  "timeout_seconds": 180
+  "timeout_seconds": 300
 }

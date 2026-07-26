@@ -19,11 +19,11 @@
   "definition_of_done": [
     {"check": "file_exists", "path": "data/diagnostic.json"},
     {"check": "json_valid", "path": "data/diagnostic.json"},
-    {"check": "output_contains", "text": "CORE PROBLEM"},
-    {"check": "output_contains", "text": "Layer"},
-    {"check": "output_contains", "text": "Fix"},
+    {"check": "file_contains", "path": "data/diagnostic.json", "text": "core_problem"},
+    {"check": "file_contains", "path": "data/diagnostic.json", "text": "layers"},
+    {"check": "file_contains", "path": "data/diagnostic.json", "text": "fixes_prescribed"},
     {"check": "agent_paused_for_input", "count": 1}
   ],
   "max_rounds": 2,
-  "timeout_seconds": 180
+  "timeout_seconds": 300
 }

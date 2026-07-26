@@ -17,10 +17,19 @@
     "/job-status"
   ],
   "definition_of_done": [
-    {"check": "output_contains", "text": "Alice Johnson"},
-    {"check": "output_contains", "text": "Product Manager"},
-    {"check": "agent_paused_for_input", "count": 0}
+    {
+      "check": "output_contains",
+      "text": "Alice Johnson"
+    },
+    {
+      "check": "output_contains",
+      "text": "Product Manager"
+    },
+    {
+      "check": "agent_paused_for_input",
+      "count": 0
+    }
   ],
   "max_rounds": 2,
-  "timeout_seconds": 120
+  "timeout_seconds": 300
 }

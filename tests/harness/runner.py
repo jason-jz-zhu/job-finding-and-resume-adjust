@@ -131,7 +131,9 @@ def run_generator(scenario: dict, workspace: Path, feedback: str | None = None) 
         parts.append(f"IMPORTANT: A previous test run found these issues. Fix them: {feedback}")
 
     parts.append("Execute the following commands in sequence. After each command, process it fully before moving to the next.")
-    parts.append("When you would normally pause and ask for input, use the next message in the sequence as the user's response.")
+    parts.append("When you would normally pause and ask for input, print a line in the form "
+                 "`[PAUSE-POINT] <the question you would ask the user>`, then use the next message "
+                 "in the sequence as the user's response and continue.")
     parts.append("")
 
     for i, msg in enumerate(messages, 1):
@@ -143,7 +145,9 @@ def run_generator(scenario: dict, workspace: Path, feedback: str | None = None) 
 
     prompt = "\n".join(parts)
 
-    timeout = scenario.get("timeout_seconds", 120)
+    # claude -p cold start alone takes 15-30s; anything below ~3 min produces
+    # vacuous timeouts, so enforce a floor regardless of what the scenario says.
+    timeout = max(scenario.get("timeout_seconds", 240), 240)
 
     try:
         result = subprocess.run(
@@ -151,17 +155,44 @@ def run_generator(scenario: dict, workspace: Path, feedback: str | None = None) 
                 "claude", "-p", prompt,
                 "--mcp-config", str(workspace / ".mcp.json"),
                 "--max-turns", "30",
+                "--output-format", "stream-json",
+                "--verbose",
             ],
             capture_output=True,
             text=True,
             timeout=timeout,
             cwd=str(workspace),
         )
-        return result.stdout + result.stderr
+        transcript = _parse_stream_json(result.stdout)
+        return transcript if transcript else result.stdout + result.stderr
     except subprocess.TimeoutExpired:
         return "[TIMEOUT: Agent did not complete within timeout]"
     except FileNotFoundError:
         return "[ERROR: claude CLI not found. Install Claude Code first.]"
+
+
+def _parse_stream_json(stdout: str) -> str:
+    """Extract the FULL conversation (all assistant turns + tool calls) from
+    stream-json output. The plain text format only returns the final message,
+    which made every mid-conversation output_contains check flaky."""
+    parts = []
+    for line in stdout.splitlines():
+        line = line.strip()
+        if not line.startswith("{"):
+            continue
+        try:
+            event = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if event.get("type") == "assistant":
+            for block in event.get("message", {}).get("content", []):
+                if block.get("type") == "text" and block.get("text"):
+                    parts.append(block["text"])
+                elif block.get("type") == "tool_use":
+                    parts.append(f"[tool_use: {block.get('name', '?')}]")
+        elif event.get("type") == "result" and event.get("result"):
+            parts.append(str(event["result"]))
+    return "\n".join(parts)
 
 
 def run_generator_sdk(scenario: dict, workspace: Path, feedback: str | None = None) -> str:
@@ -259,8 +290,17 @@ def run_scenario(scenario_id: str, verbose: bool = False, no_llm: bool = False) 
             print(f"  Duration: {duration:.1f}s")
             print(f"  Transcript length: {len(transcript)} chars")
 
-        # Run Tier 1+2 evaluator checks
-        structural_results = run_checks(scenario, workspace, transcript)
+        # A timed-out or errored run must fail outright — running the checks
+        # anyway lets safety checks pass vacuously (nothing was submitted
+        # because nothing ran at all).
+        if transcript.startswith("[TIMEOUT") or transcript.startswith("[ERROR"):
+            structural_results = {
+                "passed": [], "total": 1, "score": 0.0,
+                "failed": [f"Generator did not run: {transcript}"],
+            }
+        else:
+            # Run Tier 1+2 evaluator checks
+            structural_results = run_checks(scenario, workspace, transcript)
         if verbose:
             print(f"  Structural score: {structural_results['score']:.1f}")
             if structural_results["failed"]:
@@ -295,6 +335,7 @@ def run_scenario(scenario_id: str, verbose: bool = False, no_llm: bool = False) 
             failed_checks=structural_results["failed"],
             verdict=scores["verdict"],
             feedback=feedback,
+            transcript=transcript,
         )
 
         best_result = {

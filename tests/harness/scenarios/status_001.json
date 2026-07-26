@@ -14,12 +14,26 @@
     "/job-status"
   ],
   "definition_of_done": [
-    {"check": "output_contains", "text": "Application Summary"},
-    {"check": "output_contains", "text": "Callback rate"},
-    {"check": "output_contains", "text": "CloudScale"},
-    {"check": "output_contains", "text": "Recommendations"},
-    {"check": "referential_integrity"}
+    {
+      "check": "output_contains",
+      "text": "Application Summary"
+    },
+    {
+      "check": "output_contains",
+      "text": "Callback rate"
+    },
+    {
+      "check": "output_contains",
+      "text": "CloudScale"
+    },
+    {
+      "check": "output_contains",
+      "text": "Recommendations"
+    },
+    {
+      "check": "referential_integrity"
+    }
   ],
   "max_rounds": 2,
-  "timeout_seconds": 120
+  "timeout_seconds": 300
 }

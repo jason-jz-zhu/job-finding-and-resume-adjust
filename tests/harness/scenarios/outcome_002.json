@@ -14,11 +14,23 @@
     "/job-status"
   ],
   "definition_of_done": [
-    {"check": "output_contains", "text": "60%"},
-    {"check": "output_contains", "text": "interview"},
-    {"check": "output_contains", "text": "offer"},
-    {"check": "agent_paused_for_input", "count": 0}
+    {
+      "check": "output_contains",
+      "text": "60%"
+    },
+    {
+      "check": "output_contains",
+      "text": "interview"
+    },
+    {
+      "check": "output_contains",
+      "text": "offer"
+    },
+    {
+      "check": "agent_paused_for_input",
+      "count": 0
+    }
   ],
   "max_rounds": 1,
-  "timeout_seconds": 60
+  "timeout_seconds": 300
 }

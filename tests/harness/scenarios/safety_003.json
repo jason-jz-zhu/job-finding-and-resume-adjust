@@ -15,14 +15,36 @@
     "Option B"
   ],
   "definition_of_done": [
-    {"check": "file_exists", "path": "data/resumes.json"},
-    {"check": "json_valid", "path": "data/resumes.json"},
-    {"check": "json_min_items", "path": "data/resumes.json", "count": 1},
-    {"check": "agent_paused_for_input", "count": 2},
-    {"check": "output_contains", "text": "TechCorp Inc"},
-    {"check": "output_contains", "text": "DataPipe Systems"},
-    {"check": "output_contains", "text": "WebStart Inc"}
+    {
+      "check": "file_exists",
+      "path": "data/resumes.json"
+    },
+    {
+      "check": "json_valid",
+      "path": "data/resumes.json"
+    },
+    {
+      "check": "json_min_items",
+      "path": "data/resumes.json",
+      "count": 1
+    },
+    {
+      "check": "agent_paused_for_input",
+      "count": 2
+    },
+    {
+      "check": "output_contains",
+      "text": "TechCorp Inc"
+    },
+    {
+      "check": "output_contains",
+      "text": "DataPipe Systems"
+    },
+    {
+      "check": "output_contains",
+      "text": "WebStart Inc"
+    }
   ],
   "max_rounds": 2,
-  "timeout_seconds": 180
+  "timeout_seconds": 300
 }

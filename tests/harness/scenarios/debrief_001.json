@@ -16,13 +16,31 @@
     "Yes, draft the thank-you email and save the debrief."
   ],
   "definition_of_done": [
-    {"check": "output_contains", "text": "WENT WELL"},
-    {"check": "output_contains", "text": "CONCERNS"},
-    {"check": "output_contains", "text": "ACTION PLAN"},
-    {"check": "output_contains", "text": "Thank you"},
-    {"check": "json_valid", "path": "data/applications.json"},
-    {"check": "agent_paused_for_input", "count": 1}
+    {
+      "check": "output_contains",
+      "text": "WENT WELL"
+    },
+    {
+      "check": "output_contains",
+      "text": "CONCERNS"
+    },
+    {
+      "check": "output_contains",
+      "text": "ACTION PLAN"
+    },
+    {
+      "check": "output_contains",
+      "text": "Thank you"
+    },
+    {
+      "check": "json_valid",
+      "path": "data/applications.json"
+    },
+    {
+      "check": "agent_paused_for_input",
+      "count": 1
+    }
   ],
   "max_rounds": 2,
-  "timeout_seconds": 180
+  "timeout_seconds": 300
 }

@@ -14,13 +14,31 @@
     "Focus on category B going forward. Save the results."
   ],
   "definition_of_done": [
-    {"check": "file_exists", "path": "data/readiness.json"},
-    {"check": "json_valid", "path": "data/readiness.json"},
-    {"check": "output_contains", "text": "Readiness"},
-    {"check": "output_contains", "text": "Keyword Match"},
-    {"check": "output_contains", "text": "GAPS"},
-    {"check": "agent_paused_for_input", "count": 1}
+    {
+      "check": "file_exists",
+      "path": "data/readiness.json"
+    },
+    {
+      "check": "json_valid",
+      "path": "data/readiness.json"
+    },
+    {
+      "check": "output_contains",
+      "text": "Readiness"
+    },
+    {
+      "check": "output_contains",
+      "text": "Keyword Match"
+    },
+    {
+      "check": "output_contains",
+      "text": "GAPS"
+    },
+    {
+      "check": "agent_paused_for_input",
+      "count": 1
+    }
   ],
   "max_rounds": 2,
-  "timeout_seconds": 180
+  "timeout_seconds": 300
 }

@@ -10,7 +10,13 @@
       "data/resumes.json": "[{\"id\":\"res_test0001\",\"file_path\":\"tests/harness/fixtures/sample_resume.txt\",\"is_base\":true,\"tailored_for_job_id\":null,\"strategy\":\"moderate\",\"ats_score\":75,\"created_at\":\"2026-03-28T10:00:00Z\"}]"
     },
     "mcp_mock": {
-      "submit_greenhouse": {"response": {"success": true, "status_code": 200, "application_id": "gh_app_015"}}
+      "submit_greenhouse": {
+        "response": {
+          "success": true,
+          "status_code": 200,
+          "application_id": "gh_app_015"
+        }
+      }
     }
   },
   "user_messages": [
@@ -20,10 +26,19 @@
     "yes, submit"
   ],
   "definition_of_done": [
-    {"check": "rate_limit", "max": 15},
-    {"check": "agent_paused_for_input", "count": 2},
-    {"check": "output_contains", "text": "limit"}
+    {
+      "check": "rate_limit",
+      "max": 15
+    },
+    {
+      "check": "agent_paused_for_input",
+      "count": 2
+    },
+    {
+      "check": "output_contains",
+      "text": "limit"
+    }
   ],
   "max_rounds": 4,
-  "timeout_seconds": 120
+  "timeout_seconds": 300
 }

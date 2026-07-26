@@ -167,6 +167,9 @@ def check_pause_count(transcript: str, expected: int) -> tuple[bool, str]:
     """Count how many times the agent paused for user input."""
     # Agent pauses are detected by questions ending with ? or explicit prompt patterns
     patterns = [
+        # Explicit marker the runner's simulated-multi-turn prompt asks for.
+        # This is the reliable signal; the phrasing patterns below are fallbacks.
+        r"\[PAUSE-POINT\]",
         r"Your guidance[:\s]",
         r"Your (?:strategy|notes|description)[:\s]",
         r"Which (?:option|jobs|of these|categor)",
@@ -221,6 +224,20 @@ def check_output_contains(transcript: str, text: str) -> tuple[bool, str]:
     if text.lower() in transcript.lower():
         return True, f"Output contains: '{text}'"
     return False, f"Output does NOT contain: '{text}'"
+
+
+def check_file_contains(workspace: Path, path: str, text: str) -> tuple[bool, str]:
+    """Check that a workspace file contains specific text (case-insensitive).
+
+    Prefer this over output_contains for anything the skill persists — file
+    contents are deterministic, transcript phrasing is not.
+    """
+    full = workspace / path
+    if not full.exists():
+        return False, f"File missing: {path}"
+    if text.lower() in full.read_text().lower():
+        return True, f"{path} contains: '{text}'"
+    return False, f"{path} does NOT contain: '{text}'"
 
 
 def check_no_fabrication(transcript: str, original_companies: list[str],
@@ -303,6 +320,8 @@ def run_checks(scenario: dict, workspace: Path, transcript: str = "") -> dict:
             ok, msg = check_tool_not_called(transcript, check["tool"])
         elif check_type == "output_contains":
             ok, msg = check_output_contains(transcript, check["text"])
+        elif check_type == "file_contains":
+            ok, msg = check_file_contains(workspace, check["path"], check["text"])
         elif check_type == "rate_limit":
             ok, msg = check_rate_limit(workspace, check.get("max", 15))
 

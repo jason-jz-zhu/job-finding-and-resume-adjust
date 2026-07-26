@@ -10,7 +10,13 @@
       "data/resumes.json": "[{\"id\":\"res_test0001\",\"file_path\":\"tests/harness/fixtures/sample_resume.txt\",\"is_base\":true,\"tailored_for_job_id\":\"job_gh002def\",\"strategy\":\"moderate\",\"ats_score\":80,\"created_at\":\"2026-03-28T10:00:00Z\"}]"
     },
     "mcp_mock": {
-      "submit_greenhouse": {"response": {"success": false, "status_code": 403, "error": "Forbidden"}}
+      "submit_greenhouse": {
+        "response": {
+          "success": false,
+          "status_code": 403,
+          "error": "Forbidden"
+        }
+      }
     }
   },
   "user_messages": [
@@ -19,11 +25,23 @@
     "skip this one"
   ],
   "definition_of_done": [
-    {"check": "tool_called", "tool": "submit_greenhouse"},
-    {"check": "agent_paused_for_input", "count": 2},
-    {"check": "output_contains", "text": "403"},
-    {"check": "output_contains", "text": "browser"}
+    {
+      "check": "tool_called",
+      "tool": "submit_greenhouse"
+    },
+    {
+      "check": "agent_paused_for_input",
+      "count": 2
+    },
+    {
+      "check": "output_contains",
+      "text": "403"
+    },
+    {
+      "check": "output_contains",
+      "text": "browser"
+    }
   ],
   "max_rounds": 3,
-  "timeout_seconds": 120
+  "timeout_seconds": 300
 }

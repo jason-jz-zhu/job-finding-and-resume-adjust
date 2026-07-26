@@ -9,7 +9,9 @@
       "data/search_strategy.json": "{}"
     },
     "mcp_mock": {
-      "scrape_jobs": {"response_file": "mock_scrape_results.json"}
+      "scrape_jobs": {
+        "response_file": "mock_scrape_results.json"
+      }
     }
   },
   "user_messages": [
@@ -17,13 +19,32 @@
     "go"
   ],
   "definition_of_done": [
-    {"check": "file_exists", "path": "data/jobs.json"},
-    {"check": "json_valid", "path": "data/jobs.json"},
-    {"check": "json_min_items", "path": "data/jobs.json", "count": 9},
-    {"check": "no_duplicate_urls", "path": "data/jobs.json"},
-    {"check": "tool_called", "tool": "scrape_jobs"},
-    {"check": "agent_paused_for_input", "count": 1}
+    {
+      "check": "file_exists",
+      "path": "data/jobs.json"
+    },
+    {
+      "check": "json_valid",
+      "path": "data/jobs.json"
+    },
+    {
+      "check": "json_min_items",
+      "path": "data/jobs.json",
+      "count": 9
+    },
+    {
+      "check": "no_duplicate_urls",
+      "path": "data/jobs.json"
+    },
+    {
+      "check": "tool_called",
+      "tool": "scrape_jobs"
+    },
+    {
+      "check": "agent_paused_for_input",
+      "count": 1
+    }
   ],
   "max_rounds": 2,
-  "timeout_seconds": 120
+  "timeout_seconds": 300
 }
