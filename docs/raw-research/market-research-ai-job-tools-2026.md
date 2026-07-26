@@ -184,7 +184,17 @@
 - **Enterprise companies**: ~2% conversion (stricter filtering due to higher volume)
 - **Online applications overall**: 0.1-2% success rate to offer
 - **Applications needed for an offer**: 32 to 200+ on average
-- **98% of applications** never reach human eyes in 2026
+
+> **CORRECTION (2026-07-26):** an earlier version of this document repeated the claim
+> that "98% of applications never reach human eyes." That figure (and its "75%
+> auto-rejected by ATS" ancestor) traces to a 2012 sales pitch by Preptel, a resume
+> company that shut down in 2013 without ever publishing a methodology. Recruiter
+> surveys show the opposite: ~92% of ATS deployments do NOT auto-reject on formatting
+> or keywords, and the large majority of applications are seen by a human. The low
+> conversion rates above are explained by applicant volume and human screening speed,
+> not machine auto-rejection. See:
+> https://unchartedcareer.com/blog/the-75-of-resumes-are-auto-rejected-myth-traced-to-its-source
+> and https://blog.theinterviewguys.com/ats-resume-rejection-myth/
 
 ### Industry Variation
 | Sector | Interview-Through Rate |

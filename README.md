@@ -12,7 +12,7 @@ You applied to 50 jobs and got 2 callbacks. You don't know why.
 
 Is it your resume keywords? Your career narrative? Your target roles? The companies you're picking? You have no idea — and no tool tells you. They just say "your ATS score is 65, add more keywords." That's treating the symptom, not the disease.
 
-**The real problem: 98% of resumes never reach a human.** Not because they're bad — because they tell the wrong story to the wrong audience.
+**The real problem isn't a machine auto-rejecting you — that's a myth.** Recruiter surveys show 92% of ATS systems don't auto-reject on formatting or keywords; a human sees the vast majority of applications. The real problem: that human faces hundreds of applicants per opening, spends seconds on the first scan, and only ~2-3% of applications convert to an interview. Your resume dies at the human scan — because it tells the wrong story to the wrong audience.
 
 ## The Solution
 

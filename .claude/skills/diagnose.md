@@ -23,7 +23,7 @@ This is the FIRST thing every new user should run. Everything else follows from 
 
 ## Step 2: Run Diagnostic
 
-Analyze THREE layers (this is why 98% of resumes get filtered):
+Analyze THREE layers (only ~2-3% of applications convert to an interview — each layer is a place the rest die):
 
 ### Layer 1: ATS Filter (Machine reads your resume)
 - Run ATS keyword analysis against each target JD
